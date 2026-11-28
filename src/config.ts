@@ -1,0 +1,10 @@
+export const site = {
+  name: 'ALBATROS',
+  version: '26.3',
+  mode: 'Vanilla',
+  address: 'approaching-practically.tun.ply.gg',
+  discord: 'https://discord.gg/sQ2kY4pkqq',
+  map: 'https://pelican-panel.tail005a04.ts.net:10000/',
+  launch: '2026-11-29T00:00:00+01:00',
+  timezone: 'Europe/Prague',
+} as const;
