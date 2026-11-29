@@ -27,7 +27,7 @@
         <div class="server-notice-bar">
           <button class="server-notice-open" id="server-notice-open" type="button" aria-haspopup="dialog" aria-controls="server-notice-dialog">
             <span class="server-notice-label" data-copy="noticeLabel">Oznámení serveru</span>
-            <strong data-copy="noticeTitle">BlueMap · Aktualizace pozastaveny, polohy hráčů skryty</strong>
+            <strong data-copy="noticeTitle">BlueMap · Živé polohy hráčů jsou skryté</strong>
             <span class="server-notice-details" data-copy="noticeDetails">Podrobnosti</span>
           </button>
           <button class="server-notice-dismiss" type="button" id="server-notice-dismiss" aria-label="Skrýt oznámení">×</button>
@@ -136,13 +136,13 @@
     <dialog class="server-notice-dialog" id="server-notice-dialog" aria-labelledby="server-notice-heading" aria-describedby="server-notice-explanation">
       <div class="server-notice-intro">
         <span class="server-notice-label" data-copy="noticeLabel">Oznámení serveru</span>
-        <h2 id="server-notice-heading" data-copy="noticeHeading" tabindex="-1" autofocus>Změny v živé mapě BlueMap</h2>
-        <p id="server-notice-explanation" data-copy="noticeExplanation">Vykreslování terénu v BlueMap příliš zatěžovalo server. Pozastavili jsme ho, aby Minecraft běžel plynuleji.</p>
+        <h2 id="server-notice-heading" data-copy="noticeHeading" tabindex="-1" autofocus>Živé polohy hráčů jsou skryté</h2>
+        <p class="server-notice-reason" id="server-notice-explanation" data-copy="noticePlayersReason">Dřív stačilo otevřít BlueMap a hned bylo vidět, kde se pohybují všichni hráči, i na druhém konci světa. To dávalo příliš velkou výhodu při hledání ostatních hráčů, proto jsme živé značky vypnuli.</p>
       </div>
       <section class="server-notice-impact" aria-labelledby="server-notice-impact-heading">
-        <h3 id="server-notice-impact-heading" data-copy="noticeImpactHeading">Co to znamená pro mapu</h3>
+        <h3 id="server-notice-impact-heading" data-copy="noticeImpactHeading">Vykreslování terénu je pozastavené</h3>
+        <p data-copy="noticeExplanation">Vykreslování terénu v BlueMap příliš zatěžovalo server. Pozastavili jsme ho, aby Minecraft běžel plynuleji.</p>
         <ul>
-          <li><strong data-copy="noticePlayers">Poloha hráčů</strong> <span data-copy="noticePlayersText">se na živé mapě už nezobrazuje.</span></li>
           <li><strong data-copy="noticeExisting">Už vykreslené oblasti</strong> <span data-copy="noticeExistingText">si můžeš dál prohlížet.</span></li>
           <li><strong data-copy="noticeNew">Nově prozkoumané oblasti</strong> <span data-copy="noticeNewText">se na mapě objeví až po obnovení vykreslování.</span></li>
           <li><strong data-copy="noticeChanges">Nové stavby a úpravy terénu</strong> <span data-copy="noticeChangesText">se na mapě během pauzy neprojeví, ani v už zmapovaných oblastech.</span></li>

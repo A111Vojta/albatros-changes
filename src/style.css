@@ -184,6 +184,12 @@ button { cursor: pointer; }
 }
 .server-notice-dialog h2 { color: #ffe3a6; font-size: clamp(1.35rem, 5vw, 2.05rem); line-height: 1.17; text-wrap: balance; }
 .server-notice-dialog p, .server-notice-impact li { color: #d3dce7; font-size: .98rem; line-height: 1.55; }
+.server-notice-reason {
+  padding: 11px 14px;
+  border-inline-start: 3px solid #f3c460;
+  border-radius: 0 6px 6px 0;
+  background: rgba(243, 196, 96, .08);
+}
 .server-notice-impact {
   padding: clamp(13px, 3vw, 19px);
   background: #172335;
@@ -191,6 +197,7 @@ button { cursor: pointer; }
   border-radius: 9px;
 }
 .server-notice-impact h3 { margin: 0; font-size: 1rem; }
+.server-notice-impact p { margin-top: .45rem; }
 .server-notice-impact ul { display: grid; gap: .55rem; margin: .65rem 0 0; padding-inline-start: 1.2rem; }
 .server-notice-impact li::marker { color: #f3c460; }
 .server-notice-impact strong { color: var(--snow); }
