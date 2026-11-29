@@ -255,6 +255,7 @@ element('copy-address').addEventListener('click', copyAddress);
 sound.addEventListener('click', toggleSound);
 discord.href = site.discord;
 map.href = site.map;
+element<HTMLAnchorElement>('server-notice-map').href = site.map;
 element('server-version').textContent = `Minecraft ${site.version} · ${site.mode}`;
 date.dateTime = site.launch;
 

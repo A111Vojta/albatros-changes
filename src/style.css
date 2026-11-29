@@ -156,10 +156,11 @@ button { cursor: pointer; }
 .server-notice-dismiss { min-width: 44px; min-height: 44px; font-size: 1.35rem; line-height: 1; }
 
 .server-notice-dialog {
-  width: min(calc(100% - 32px), 540px);
-  max-height: calc(100% - 32px);
+  width: min(calc(100% - 24px), 650px);
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
   margin: auto;
-  padding: clamp(20px, 4vw, 30px);
+  padding: clamp(18px, 4vw, 34px);
   color: var(--snow);
   background: #101925;
   border: 1px solid #947335;
@@ -169,14 +170,33 @@ button { cursor: pointer; }
 }
 .server-notice-dialog[open] {
   display: grid;
-  gap: 14px;
+  gap: clamp(15px, 3vw, 23px);
   animation: server-notice-in .25s ease-out both;
 }
 .server-notice-dialog::backdrop { background: rgba(3, 6, 12, .73); transition: background .175s ease; }
 .server-notice-dialog[data-closing]::backdrop { background: transparent; }
-.server-notice-dialog h2 { color: #ffe3a6; font-size: clamp(1.2rem, 4.8vw, 1.55rem); line-height: 1.25; }
-.server-notice-dialog p { color: #d3dce7; font-size: .98rem; line-height: 1.63; }
-.server-notice-dialog .server-notice-close { justify-self: end; margin-top: 2px; }
+.server-notice-intro { display: grid; justify-items: start; gap: 10px; }
+.server-notice-intro .server-notice-label {
+  display: inline-block;
+  color: #ffe3a6;
+  background: rgba(243, 196, 96, .08);
+  border-color: rgba(243, 196, 96, .45);
+}
+.server-notice-dialog h2 { color: #ffe3a6; font-size: clamp(1.35rem, 5vw, 2.05rem); line-height: 1.17; text-wrap: balance; }
+.server-notice-dialog p, .server-notice-impact li { color: #d3dce7; font-size: .98rem; line-height: 1.55; }
+.server-notice-impact {
+  padding: clamp(13px, 3vw, 19px);
+  background: #172335;
+  border: 1px solid rgba(195, 220, 242, .15);
+  border-radius: 9px;
+}
+.server-notice-impact h3 { margin: 0; font-size: 1rem; }
+.server-notice-impact ul { display: grid; gap: .55rem; margin: .65rem 0 0; padding-inline-start: 1.2rem; }
+.server-notice-impact li::marker { color: #f3c460; }
+.server-notice-impact strong { color: var(--snow); }
+.server-notice-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }
+.server-notice-dialog .server-notice-close { color: #291d06; background: #f3c460; border-color: #ffda80; }
+.server-notice-dialog .server-notice-close:hover { background: #ffda80; }
 
 @keyframes server-notice-in {
   from { opacity: 0; transform: translateY(-9px); }
