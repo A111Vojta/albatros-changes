@@ -95,12 +95,28 @@ button { cursor: pointer; }
 }
 
 .server-notice {
+  position: relative;
+  z-index: 1;
   overflow: hidden;
+  padding-block-start: 5px;
   padding-inline: clamp(9px, 4.5vw, 70px);
   color: #291d06;
-  background: #f3c460;
-  box-shadow: 0 3px 14px rgba(0, 0, 0, .25);
-  animation: server-notice-in .44s cubic-bezier(.2, .74, .26, 1) both;
+  background: linear-gradient(90deg, #ebb34b, #ffda80 50%, #ebb34b);
+  box-shadow: 0 2px 12px rgba(240, 173, 45, .2);
+  animation: server-notice-in .44s cubic-bezier(.2, .74, .26, 1) both,
+    server-notice-pulse 7s .5s ease-in-out infinite;
+}
+
+.server-notice::before {
+  --stripe-repeat: 22.627px;
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5px;
+  pointer-events: none;
+  background: repeating-linear-gradient(135deg, #4d350d 0 8px, #f8ce68 8px 16px);
+  background-size: var(--stripe-repeat) 100%;
+  animation: server-notice-stripes 5s linear infinite;
 }
 
 .server-notice-bar {
@@ -165,6 +181,16 @@ button { cursor: pointer; }
 @keyframes server-notice-in {
   from { opacity: 0; transform: translateY(-9px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes server-notice-pulse {
+  0%, 100% { box-shadow: 0 2px 12px rgba(240, 173, 45, .2); }
+  50% { box-shadow: 0 3px 20px rgba(240, 173, 45, .34); }
+}
+
+@keyframes server-notice-stripes {
+  /* One horizontal repeat of the diagonal stripe pattern. */
+  to { background-position-x: var(--stripe-repeat); }
 }
 
 .wordmark {
