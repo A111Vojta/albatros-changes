@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#250b0e" />
+    <meta name="description" content="CODE RED. Server ALBATROS byl kvůli bezpečnostnímu incidentu odstaven z provozu až do odvolání." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="ALBATROS — CODE RED" />
+    <meta property="og:description" content="Server odstaven z provozu. Termín obnovení provozu nebyl stanoven." />
+    <link rel="icon" href="/albatross.webp" type="image/webp" />
+    <link rel="stylesheet" href="/src/emergency.css" />
+    <title>ALBATROS — CODE RED</title>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="masthead-inner">
+        <span class="brand"><img src="/albatross.webp" alt="" width="36" height="36" /> ALBATROS</span>
+        <span class="status">OFFLINE</span>
+      </div>
+    </header>
+    <main>
+      <article class="incident" aria-labelledby="incident-title">
+        <div class="incident-heading">
+          <span class="warning-icon" aria-hidden="true">!</span>
+          <h1 id="incident-title"><strong>CODE RED</strong><span> — KRITICKÝ BEZPEČNOSTNÍ INCIDENT</span></h1>
+        </div>
+        <h2>SERVER ODSTAVEN Z PROVOZU</h2>
+        <div class="incident-copy">
+          <p>Administrace serveru ALBATROS zaznamenala opakovaná podezřelá připojení, neoprávněné přihlašování pod identitou jiných hráčů a další nestandardní síťovou aktivitu.</p>
+          <p>Z důvodu podezření na probíhající kybernetický útok a potenciálního ohrožení infrastruktury byl server preventivně odstaven z provozu.</p>
+          <p>V současné době probíhá bezpečnostní šetření, analýza serverových záznamů a příprava dodatečných bezpečnostních opatření.</p>
+          <p>Server zůstane mimo provoz až do odvolání. Jeho opětovné spuštění bude podmíněno vyhodnocením bezpečnostních rizik a ověřením funkčnosti nových ochranných mechanismů.</p>
+        </div>
+        <footer class="incident-footer">
+          <p class="recovery"><strong>Termín obnovení provozu nebyl stanoven.</strong></p>
+          <p>Další informace sledujte na oficiálním Discord serveru ALBATROS.</p>
+          <a class="discord-link" href="{{DISCORD_URL}}" target="_blank" rel="noopener noreferrer">Oficiální Discord ALBATROS <span aria-hidden="true">↗</span></a>
+        </footer>
+      </article>
+    </main>
+  </body>
+</html>

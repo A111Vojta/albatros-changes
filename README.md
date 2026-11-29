@@ -23,6 +23,13 @@ Open the local URL Vite prints, normally [localhost:5173](http://localhost:5173/
 
 These parameters are available in the development server. The production build uses the configured launch time.
 
+## Emergency operating mode
+
+Set `operatingMode` in `site-state.mjs` to `CODE_RED` and push to `main` to publish the emergency page. It takes precedence over the launch clock and all preview parameters. Update the emergency Czech copy in `emergency.html`.
+
+After the incident is resolved, manually change `operatingMode` to `NORMAL` and push to `main` to restore the regular site.
+
+
 ## Change content and build
 
 - Edit the launch instant, version and links in `src/config.ts`.
