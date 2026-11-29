@@ -9,7 +9,6 @@
   --ice: #c3dcf2;
   --line: rgba(255, 255, 255, .1);
   --mono: 'IBM Plex Mono', ui-monospace, monospace;
-  --header-height: 87px;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -89,6 +88,85 @@ button { cursor: pointer; }
   background: rgba(7, 10, 18, .35);
 }
 
+.site-shell > main, .home-view {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.server-notice {
+  overflow: hidden;
+  padding-inline: clamp(9px, 4.5vw, 70px);
+  color: #291d06;
+  background: #f3c460;
+  box-shadow: 0 3px 14px rgba(0, 0, 0, .25);
+  animation: server-notice-in .44s cubic-bezier(.2, .74, .26, 1) both;
+}
+
+.server-notice-bar {
+  display: flex;
+  align-items: stretch;
+  max-width: 86rem;
+  margin-inline: auto;
+}
+
+.server-notice button { border: 0; background: transparent; color: inherit; }
+.server-notice button:hover { background: rgba(89, 58, 4, .12); }
+.server-notice button:focus-visible { outline-color: #3e2904; outline-offset: -4px; border-radius: 4px; }
+
+.server-notice-open {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: clamp(8px, 1.4vw, 16px);
+  min-height: 45px;
+  min-width: 0;
+  padding: 5px clamp(5px, 1.5vw, 15px);
+  text-align: left;
+}
+
+.server-notice-open strong { font-size: .875rem; font-weight: 850; }
+.server-notice-label {
+  padding: 3px 8px;
+  border: 1px solid rgba(73, 47, 3, .43);
+  border-radius: 4px;
+  font-size: .66rem;
+  font-weight: 850;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.server-notice-details { margin-inline-start: auto; font-size: .79rem; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+.server-notice-dismiss { min-width: 44px; min-height: 44px; font-size: 1.35rem; line-height: 1; }
+
+.server-notice-dialog {
+  width: min(calc(100% - 32px), 540px);
+  max-height: calc(100% - 32px);
+  margin: auto;
+  padding: clamp(20px, 4vw, 30px);
+  color: var(--snow);
+  background: #101925;
+  border: 1px solid #947335;
+  border-block-start: 3px solid #f3c460;
+  border-radius: 13px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .57);
+}
+.server-notice-dialog[open] {
+  display: grid;
+  gap: 14px;
+  animation: server-notice-in .25s ease-out both;
+}
+.server-notice-dialog::backdrop { background: rgba(3, 6, 12, .73); transition: background .175s ease; }
+.server-notice-dialog[data-closing]::backdrop { background: transparent; }
+.server-notice-dialog h2 { color: #ffe3a6; font-size: clamp(1.2rem, 4.8vw, 1.55rem); line-height: 1.25; }
+.server-notice-dialog p { color: #d3dce7; font-size: .98rem; line-height: 1.63; }
+.server-notice-dialog .server-notice-close { justify-self: end; margin-top: 2px; }
+
+@keyframes server-notice-in {
+  from { opacity: 0; transform: translateY(-9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 .wordmark {
   display: flex;
   align-items: center;
@@ -144,8 +222,6 @@ button { cursor: pointer; }
   justify-content: center;
   text-align: center;
   width: min(100%, 1060px);
-  min-height: calc(100vh - var(--header-height));
-  min-height: calc(100svh - var(--header-height));
   margin-inline: auto;
   padding: clamp(36px, 7vh, 92px) clamp(12px, 3.4vw, 34px) clamp(68px, 11vh, 128px);
 }
@@ -563,7 +639,6 @@ body:has(#rules:target) .rules-view { display: block; }
 }
 
 @media (min-width: 681px) and (max-height: 820px) {
-  :root { --header-height: 69px; }
   .site-header { padding-block: 11px; }
   .hero { padding-block: 28px 54px; }
   .identity { margin-bottom: 24px; }
@@ -578,12 +653,17 @@ body:has(#rules:target) .rules-view { display: block; }
 }
 
 @media (max-width: 680px) {
-  :root { --header-height: 67px; }
   .panorama { filter: saturate(.84); }
   .site-header { padding-block: 10px; }
   .glass { border-radius: 13px; backdrop-filter: blur(6px); }
   .hero { padding-bottom: 72px; }
   .hero-links { gap: 5px 14px; }
+}
+
+@media (max-width: 525px) {
+  .server-notice-label, .server-notice-details { display: none; }
+  .server-notice-open { padding-inline: 7px; }
+  .server-notice-open strong { font-size: .82rem; }
 }
 
 @media (max-width: 680px) and (max-height: 700px) {

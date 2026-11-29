@@ -26,6 +26,10 @@ const rulesLink = element('rules-link');
 const motion = element<HTMLButtonElement>('motion');
 const sound = element<HTMLButtonElement>('sound');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const noticeStrip = element('server-notice');
+const noticeOpen = element<HTMLButtonElement>('server-notice-open');
+const noticeDismiss = element<HTMLButtonElement>('server-notice-dismiss');
+const noticeDialog = element<HTMLDialogElement>('server-notice-dialog');
 const languages = document.querySelectorAll<HTMLButtonElement>('[data-language]');
 const translatable = document.querySelectorAll<HTMLElement>('[data-copy]');
 const copyLabel = element('copy-label');
@@ -154,6 +158,7 @@ function renderLanguage() {
   setMetadata('meta[property="og:description"]', text.description);
   setMetadata('meta[property="og:locale"]', text.ogLocale);
   element('languages').setAttribute('aria-label', text.language);
+  noticeDismiss.setAttribute('aria-label', text.noticeDismiss);
   for (const button of languages) {
     button.setAttribute('aria-pressed', String(button.dataset.language === language));
   }
@@ -181,6 +186,46 @@ for (const button of languages) {
     renderLanguage();
   });
 }
+
+noticeOpen.addEventListener('click', () => noticeDialog.showModal());
+
+function closeNotice() {
+  if (noticeDialog.dataset.closing) return;
+  if (reducedMotion.matches) {
+    noticeDialog.close();
+    return;
+  }
+  noticeDialog.dataset.closing = 'true';
+  const closing = noticeDialog.animate([
+    { opacity: 1, transform: 'translateY(0)' },
+    { opacity: 0, transform: 'translateY(-9px)' },
+  ], { duration: 175, easing: 'ease-in' });
+  const finish = () => {
+    noticeDialog.close();
+    delete noticeDialog.dataset.closing;
+  };
+  void closing.finished.then(finish, finish);
+}
+
+element('server-notice-close').addEventListener('click', closeNotice);
+noticeDialog.addEventListener('cancel', event => {
+  event.preventDefault();
+  closeNotice();
+});
+noticeDismiss.addEventListener('click', () => {
+  document.querySelector<HTMLAnchorElement>('.wordmark')?.focus({ preventScroll: true });
+  noticeStrip.inert = true;
+  const finish = () => { noticeStrip.hidden = true; };
+  if (reducedMotion.matches) {
+    finish();
+    return;
+  }
+  const closing = noticeStrip.animate([
+    { height: noticeStrip.getBoundingClientRect().height + 'px', opacity: 1, transform: 'translateY(0)' },
+    { height: '0px', opacity: 0, transform: 'translateY(-8px)' },
+  ], { duration: 255, easing: 'ease-in', fill: 'forwards' });
+  void closing.finished.then(finish, finish);
+});
 
 async function copyAddress() {
   if (document.activeElement === address) address.setSelectionRange(0, 0);

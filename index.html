@@ -35,6 +35,17 @@
         </div>
       </header>
 
+      <div class="server-notice" id="server-notice">
+        <div class="server-notice-bar">
+          <button class="server-notice-open" id="server-notice-open" type="button" aria-haspopup="dialog" aria-controls="server-notice-dialog">
+            <span class="server-notice-label" data-copy="noticeLabel">Oznámení serveru</span>
+            <strong data-copy="noticeTitle">Aktualizace mapy BlueMap pozastaveny</strong>
+            <span class="server-notice-details" data-copy="noticeDetails">Podrobnosti</span>
+          </button>
+          <button class="server-notice-dismiss" type="button" id="server-notice-dismiss" aria-label="Skrýt oznámení">×</button>
+        </div>
+      </div>
+
       <main>
         <div class="home-view">
           <div class="hero">
@@ -122,5 +133,11 @@
         </section>
       </main>
     </div>
+    <dialog class="server-notice-dialog" id="server-notice-dialog" aria-labelledby="server-notice-heading" aria-describedby="server-notice-explanation server-notice-impact">
+      <h2 id="server-notice-heading" data-copy="noticeHeading">Vykreslování terénu v BlueMap je pozastavené</h2>
+      <p id="server-notice-explanation" data-copy="noticeExplanation">BlueMap výrazně zatěžovala server, proto jsme pozastavili vykreslování terénu, aby Minecraft běžel plynule.</p>
+      <p id="server-notice-impact" data-copy="noticeImpact">Už vykreslené oblasti zůstávají na mapě. Nově prozkoumaný terén ani změny ve světě se na mapě během pauzy neprojeví.</p>
+      <button class="button server-notice-close" type="button" id="server-notice-close" data-copy="noticeClose" autofocus>Zavřít</button>
+    </dialog>
   </body>
 </html>
