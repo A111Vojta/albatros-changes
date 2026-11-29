@@ -1,1 +1,1 @@
-export const operatingMode = 'CODE_RED';
+export const operatingMode = 'NORMAL';
