@@ -9,15 +9,15 @@ import { wireMap } from './archive-map.js';
 import nations from '../data/nations.json';
 import diplomacy from '../data/diplomacy.json';
 import conflicts from '../data/conflicts.json';
-import economy from '../data/economy.json';
 import timeline from '../data/timeline.json';
 import map from '../data/maps.json';
 import sources from '../data/sources.json';
 import words from '../data/interface.json';
 
-const data = { nations, diplomacy, conflicts, economy, timeline, map };
+const data = { nations, diplomacy, conflicts, timeline, map };
 const records = new Map(recordGroups.flatMap(group => data[group].map(record => [record.id, { group, record }])));
-const nav = ['overview', 'server', 'map', 'nations', 'diplomacy', 'conflicts', 'economy', 'timeline', 'archives', 'rules'];
+const nav = ['overview', 'server', 'rules', 'map', 'archives', 'nations', 'diplomacy', 'conflicts', 'timeline'];
+const navLabels = { server: 'navServer', rules: 'navRules', timeline: 'navTimeline' };
 const main = document.querySelector('#content');
 let language = 'cs';
 let disposeMap;
@@ -91,8 +91,7 @@ function overview() {
     '<span id="copy-label">' + escape(ui.copy) + '</span></button></div><p id="copy-status" class="copy-message sr-only" role="status"></p>' +
     '</div></section><div class="hero-links"><a class="button discord" href="' + escape(site.discord) +
     '" target="_blank" rel="noopener noreferrer"><span class="chat-icon" aria-hidden="true"></span>' + escape(ui.discord) +
-    '</a>' + link('map', '', t('map'), 'button map-button') + link('rules', '', ui.rules, 'hero-link') +
-    link('archives', '', t('archives'), 'hero-link') + '</div></div>';
+    '</a></div></div>';
 }
 
 function latest() {
@@ -190,19 +189,6 @@ function relations() {
     escape(t('to')) + '</small>' + recordLink(record.to) + '</div></li>').join('') + '</ul>' : empty());
 }
 
-function priceHistory() {
-  const series = Map.groupBy(economy.filter(record => record.transactionVerified && record.eventDate &&
-    Number.isFinite(record.price?.amount) && record.price.amount > 0),
-    record => record.item + ' · ' + record.price.unit);
-  const charts = [...series].filter(([, entries]) => entries.length >= 3);
-  return charts.length ? section('price', charts.map(([item, entries]) => {
-    const peak = Math.max(...entries.map(record => record.price.amount));
-    return '<h3>' + escape(item) + '</h3><ul class="price-bars">' + [...entries].sort((a, b) => a.eventDate.localeCompare(b.eventDate))
-      .map(record => '<li>' + time(record.eventDate) + '<meter min="0" max="' + peak + '" value="' +
-        record.price.amount + '" aria-label="' + escape(item) + '"></meter><span>' + record.price.amount + '</span></li>').join('') + '</ul>';
-  }).join('')) : section('price', empty('priceEmpty'));
-}
-
 function mapView(id) {
   const snapshots = newest(map);
   const snapshot = snapshots.find(record => record.id === id) ?? snapshots[0];
@@ -261,11 +247,10 @@ function render(focus = false) {
   document.querySelectorAll('[data-language]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.language === language)));
   const menu = document.querySelector('#navigation');
   menu.setAttribute('aria-label', t('navigation'));
-  menu.hidden = page === 'overview' || page === 'rules';
   menu.innerHTML = nav.map(item => '<a href="' + url(item) + '"' +
-    (item === page ? ' aria-current="page"' : '') + '>' + escape(t(item)) + '</a>').join('');
+    (item === page ? ' aria-current="page"' : '') + '>' + escape(t(navLabels[item] ?? item)) + '</a>').join('');
   const footer = document.querySelector('#footer');
-  footer.hidden = menu.hidden;
+  footer.hidden = page === 'overview' || page === 'rules';
   footer.textContent = 'ALBATROS · ' + t('footer');
 
   let html;
@@ -290,15 +275,14 @@ function render(focus = false) {
   if (page === 'diplomacy') html = heading(t(page)) + relations() +
     toolbar(['recognition', 'mutual', 'alliance', 'nonaggression', 'trade', 'neutrality', 'dispute', 'war', 'peace', 'breakdown']);
   if (page === 'conflicts') html = heading(t(page)) + (conflicts.some(record => record.kind === 'war') ? '' : empty('warsEmpty')) + toolbar(['dispute', 'war']);
-  if (page === 'economy') html = heading(t(page), t('marketNote')) + toolbar(['offer', 'proposal', 'business', 'shop', 'route', 'currency', 'market', 'trade', 'price', 'competition']) + priceHistory();
-  if (page === 'timeline') html = heading(t(page)) + toolbar(['server', 'political', 'diplomacy', 'conflicts', 'economy', 'technology', 'community']);
+  if (page === 'timeline') html = heading(t(page)) + toolbar(['server', 'political', 'diplomacy', 'conflicts', 'technology', 'community']);
   main.innerHTML = html;
   main.dataset.section = page;
 
   if (page === 'nations' && !current) searchable(newest(nations), matching =>
     matching.length ? '<div class="cards">' + matching.map(nationCard).join('') + '</div>' : empty(), nationMatches);
   if (page === 'archives') searchable(newest([...records.values()].map(item => item.record)), recordList);
-  if (['diplomacy', 'conflicts', 'economy', 'timeline'].includes(page)) {
+  if (['diplomacy', 'conflicts', 'timeline'].includes(page)) {
     const history = page === 'timeline' ? [...timeline].sort((a, b) => a.recordedDate.localeCompare(b.recordedDate)) : newest(data[page]);
     searchable(history, matching => matching.length ? '<div class="records ' + (page === 'timeline' ? 'timeline' : '') + '">' +
       matching.map(record => recordCard(record, record.id === id)).join('') + '</div>' : empty());

@@ -1,8 +1,32 @@
 {
-  "join": ["Join the server", "Připojení k serveru"],
-  "home": ["Back to home", "Zpět na úvod"],
-  "pause": ["Pause panorama", "Pozastavit panoramu"],
-  "resume": ["Play panorama", "Spustit panoramu"],
+  "navServer": [
+    "Server",
+    "Server"
+  ],
+  "navRules": [
+    "Rules",
+    "Pravidla"
+  ],
+  "navTimeline": [
+    "Timeline",
+    "Časová osa"
+  ],
+  "join": [
+    "Join the server",
+    "Připojení k serveru"
+  ],
+  "home": [
+    "Back to home",
+    "Zpět na úvod"
+  ],
+  "pause": [
+    "Pause panorama",
+    "Pozastavit panoramu"
+  ],
+  "resume": [
+    "Play panorama",
+    "Spustit panoramu"
+  ],
   "overview": [
     "Overview",
     "Přehled"
@@ -26,10 +50,6 @@
   "conflicts": [
     "Conflicts",
     "Konflikty"
-  ],
-  "economy": [
-    "Economy",
-    "Ekonomika"
   ],
   "timeline": [
     "Historical Timeline",
@@ -194,10 +214,6 @@
   "claim": [
     "Unverified claim",
     "Neověřený nárok"
-  ],
-  "offer": [
-    "Offer or proposal",
-    "Nabídka či návrh"
   ],
   "allegation": [
     "Player allegation",
@@ -411,14 +427,6 @@
     "Peace agreements",
     "Mírové dohody"
   ],
-  "marketNote": [
-    "Offers and proposals are historical records. Market prices and completed sales require separate evidence.",
-    "Nabídky a návrhy jsou historické záznamy. Tržní ceny a dokončené prodeje vyžadují samostatné doložení."
-  ],
-  "priceEmpty": [
-    "There are too few verified transactions for a historical price chart.",
-    "Pro graf historických cen zatím není dost ověřených transakcí."
-  ],
   "political": [
     "Political history",
     "Politické dějiny"
@@ -499,39 +507,10 @@
     "Community Minecraft server · World Archive",
     "Komunitní server Minecraft · Archiv světa"
   ],
-  "business": [
-    "Businesses",
-    "Podniky"
+  "flag": [
+    "Flag",
+    "Vlajka"
   ],
-  "shop": [
-    "Shops",
-    "Obchody"
-  ],
-  "route": [
-    "Trade routes",
-    "Obchodní trasy"
-  ],
-  "currency": [
-    "Currencies",
-    "Měny"
-  ],
-  "market": [
-    "Resource markets",
-    "Trhy se surovinami"
-  ],
-  "price": [
-    "Price observations",
-    "Cenové záznamy"
-  ],
-  "competition": [
-    "Economic competition",
-    "Hospodářská soutěž"
-  ],
-  "proposal": [
-    "Proposal",
-    "Návrh"
-  ],
-  "flag": ["Flag", "Vlajka"],
   "historicalNames": [
     "Former names",
     "Dřívější názvy"

@@ -1,4 +1,4 @@
-export const recordGroups = ['nations', 'diplomacy', 'conflicts', 'economy', 'timeline', 'map'];
+export const recordGroups = ['nations', 'diplomacy', 'conflicts', 'timeline', 'map'];
 
 export function newest(records) {
   return [...records].sort((a, b) => b.recordedDate.localeCompare(a.recordedDate));

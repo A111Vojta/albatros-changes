@@ -15,8 +15,7 @@ Edit the structured JSON files under `data/`. Each public record has a permanent
 | `nations.json` | Nations, settlements, political entities and map colors. Use `declared` or `provisional` for statehood, and `current`, `dissolved` or `historical` for record status. Set `disputed` separately. Preserve the ID on renaming and add prior names to `formerNames`. |
 | `diplomacy.json` | Directed relations. Use `from` and `to` with nation IDs, or a `mutual` record for reciprocal recognition. |
 | `conflicts.json` | Wars and territorial disputes. Add participants, dates, causes, evidence and outcomes as documented. |
-| `economy.json` | Offers, proposals and commerce. The pricing chart appears when an item and unit have at least three verified dated transactions with numeric `price.amount`. |
-| `timeline.json` | Dated events. Categories are `server`, `political`, `diplomacy`, `conflicts`, `economy`, `technology` and `community`. |
+| `timeline.json` | Dated events. Categories are `server`, `political`, `diplomacy`, `conflicts`, `technology` and `community`. |
 | `maps.json` | Map snapshots. Put each image under `public/maps/`, and use a relative `image` such as `maps/map-002.webp`. Add a new record and asset for each snapshot. |
 | `sources.json` | Source labels in both languages, keyed by stable source ID. |
 | `interface.json` | Website labels as `[English, Czech]` pairs. |

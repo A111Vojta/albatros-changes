@@ -140,30 +140,5 @@
       "en": "Players disagreed over ownership and territorial claims at spawn. Independent settlements began developing elsewhere.",
       "cs": "Hráči se neshodli na vlastnictví spawnu a územních nárocích. Mimo spawn začaly vznikat nezávislé osady."
     }
-  },
-  {
-    "id": "EVT-007",
-    "eventDate": null,
-    "recordedDate": "2026-12-03",
-    "createdDate": "2026-12-03",
-    "updatedDate": "2026-12-03",
-    "verification": "offer",
-    "status": "current",
-    "related": [
-      "ECO-001",
-      "ECO-002"
-    ],
-    "sources": [
-      "brief"
-    ],
-    "kind": "economy",
-    "title": {
-      "en": "The emergence of a player economy",
-      "cs": "Vznik hráčské ekonomiky"
-    },
-    "description": {
-      "en": "Offers involving Mending books and diamonds appear in the archive.",
-      "cs": "V archivu se objevují nabídky týkající se knih Mending a diamantů."
-    }
   }
 ]
