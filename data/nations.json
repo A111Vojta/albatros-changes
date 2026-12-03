@@ -55,11 +55,8 @@
     ],
     "name": "Republika dýňového koláče",
     "state": "provisional",
-    "color": "#121619",
-    "colorName": {
-      "en": "Black",
-      "cs": "Černá"
-    },
+    "color": null,
+    "colorName": null,
     "founder": "Kosticka",
     "government": {
       "en": "Republic, as indicated by the name. Structure unverified.",
@@ -70,8 +67,8 @@
       "cs": "Dva členové v době oznámení"
     },
     "claim": {
-      "en": "Small region immediately northwest of Švýcarské smrčiny, described as black-outlined in the declaration.",
-      "cs": "Malé území bezprostředně severozápadně od Švýcarských smrčin, v prohlášení popsané jako černě ohraničené."
+      "en": "The founding declaration describes a small territory northwest of Švýcarské smrčiny. Its boundaries have not been documented on MAP-001.",
+      "cs": "Zakládající prohlášení popisuje malé území severozápadně od Švýcarských smrčin. Jeho hranice nejsou na MAP-001 doloženy."
     },
     "declaration": "Já zabírám to malé černé území vlevo nad švýcarskými smrčinami, jsme Republika Dýňového Koláče, ale zatím jenom dva, takže stát ještě vyhlášen není",
     "control": "unverified",

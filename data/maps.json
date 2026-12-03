@@ -19,9 +19,12 @@
       "cs": "První územní nároky"
     },
     "description": {
-      "en": "The supplied snapshot shows the red outline. The black claim is described in the founding declaration and cannot be reliably traced from this copy. Effective control is unverified for both entities.",
-      "cs": "Na dodaném snímku je červený obrys. Černý nárok popisuje zakládající prohlášení a z této kopie jej nelze spolehlivě obkreslit. Faktická kontrola není ověřena u žádného z obou útvarů."
+      "en": "The red outline shows the claim of Švýcarské smrčiny. The black area is terrain that had yet to generate. The claim of Republika dýňového koláče is recorded in its declaration, and its boundary is absent from this snapshot. Effective control is unverified.",
+      "cs": "Červený obrys vyznačuje nárok Švýcarských smrčin. Černá plocha je dosud nevygenerovaný terén. Nárok Republiky dýňového koláče je zaznamenán v jejím prohlášení a jeho hranice na tomto snímku chybí. Faktická kontrola není ověřena."
     },
-    "image": "maps/map-001.webp"
+    "image": "maps/map-001.webp",
+    "shownClaims": [
+      "ALB-001"
+    ]
   }
 ]

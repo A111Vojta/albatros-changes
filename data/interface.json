@@ -514,5 +514,9 @@
   "historicalNames": [
     "Former names",
     "Dřívější názvy"
+  ],
+  "claimNotShown": [
+    "Boundary absent from this snapshot",
+    "Hranice na tomto snímku chybí"
   ]
 }

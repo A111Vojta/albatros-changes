@@ -16,7 +16,7 @@ Edit the structured JSON files under `data/`. Each public record has a permanent
 | `diplomacy.json` | Directed relations. Use `from` and `to` with nation IDs, or a `mutual` record for reciprocal recognition. |
 | `conflicts.json` | Wars and territorial disputes. Add participants, dates, causes, evidence and outcomes as documented. |
 | `timeline.json` | Dated events. Categories are `server`, `political`, `diplomacy`, `conflicts`, `technology` and `community`. |
-| `maps.json` | Map snapshots. Put each image under `public/maps/`, and use a relative `image` such as `maps/map-002.webp`. Add a new record and asset for each snapshot. |
+| `maps.json` | Map snapshots. Put each image under `public/maps/`, and use a relative `image` such as `maps/map-002.webp`. Add a new record and asset for each snapshot. Use `shownClaims` for the related nation IDs whose boundaries are visible in that snapshot. |
 | `sources.json` | Source labels in both languages, keyed by stable source ID. |
 | `interface.json` | Website labels as `[English, Czech]` pairs. |
 

@@ -153,7 +153,7 @@ function nationDetail(record) {
     badge(t(record.verification)) + (record.status !== 'current' ? badge(t(record.status)) : '') + (record.disputed ? badge(t('disputed'), 'disputed') : '') + '</div>' +
     facts([['first', time(record.recordedDate)], ['founded', time(record.established ?? record.eventDate)],
       ...['founder', 'leader', 'government', 'population', 'capital'].map(key => [key, escape(local(record[key]))]),
-      ['flag', flag || escape(t('unknown'))], ['color', swatch(record) + ' ' + escape(local(record.colorName))],
+      ['flag', flag || escape(t('unknown'))], ['color', (record.color ? swatch(record) + ' ' : '') + escape(local(record.colorName))],
       ['control', escape(t(record.control))], ['received', listed(recognized('to', 'from'))],
       ['granted', listed(recognized('from', 'to'))], ['allies', listed(record.allies)], ['rivals', listed(record.rivals)],
       ...(record.formerNames?.length ? [['historicalNames', listed(record.formerNames, escape)]] : [])
@@ -209,7 +209,10 @@ function mapView(id) {
     '</div>' + figure + '</section>' + section('legend', say(local(snapshot.description)) +
     listed(snapshot.related, id => {
       const record = records.get(id)?.record;
-      return record ? swatch(record) + ' ' + recordLink(id) + ' · ' + escape(local(record.colorName)) + ' · ' + escape(t('claims')) : '';
+      if (!record) return '';
+      return snapshot.shownClaims?.includes(id)
+        ? swatch(record) + ' ' + recordLink(id) + ' · ' + escape(local(record.colorName)) + ' · ' + escape(t('claims'))
+        : recordLink(id) + ' · ' + escape(t('claimNotShown'));
     }) + facts([['recorded', time(snapshot.recordedDate)], ['control', escape(t('unverified'))]]) + sourceList(snapshot));
 }
 
