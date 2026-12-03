@@ -290,7 +290,7 @@
   padding: clamp(26px, 6vh, 64px) clamp(20px, 5vw, 48px) clamp(48px, 9vh, 90px);
 }
 
-.rules-section { width: min(100%, 700px); margin-inline: auto; }
+.rules-section { width: min(100%, var(--reading-width)); margin-inline: auto; }
 
 .rules-section h1 {
   margin-top: 0;

@@ -69,10 +69,12 @@ const details = record => say(local(record.description)) + quote(record) + facts
 function connect() {
   const ui = copy[language];
   const dayCount = Math.max(0, elapsedDays(Date.now(), site.launch, site.timezone));
-  return '<section class="glass connect"><h2>' + escape(t('connect')) + '</h2>' +
-    '<label for="address">' + escape(ui.address) + '</label><div class="address"><input id="address" readonly value="' +
-    escape(site.address) + '"><button class="button" type="button" id="copy-address">' + escape(ui.copy) + '</button></div>' +
-    '<div id="copy-status" role="status" class="copy-status"></div><a class="button discord" href="' + escape(site.discord) +
+  return '<section class="glass connect">' + heading(t('server')) + '<h2>' + escape(t('connect')) + '</h2>' +
+    '<div class="server-address"><label for="address">' + escape(ui.address) +
+    '</label><div class="address-line"><input id="address" readonly spellcheck="false" value="' + escape(site.address) +
+    '"><button class="button copy-button" type="button" id="copy-address"><span class="copy-icon" aria-hidden="true"></span>' +
+    '<span id="copy-label">' + escape(ui.copy) + '</span></button></div>' +
+    '<p id="copy-status" class="copy-message sr-only" role="status"></p></div><a class="button discord" href="' + escape(site.discord) +
     '" target="_blank" rel="noopener noreferrer">' + escape(ui.discord) + '</a>' +
     facts([['version', escape(site.version + ' · ' + site.mode)], ['launch', time(site.launch.slice(0,10))],
       ['age', escape(dayCount + ' ' + t('days'))], ['status', escape(t('unavailable'))]]) + '</section>';
@@ -204,7 +206,7 @@ function mapView(id) {
     '" src="' + escape(asset(snapshot.image)) + '"></div><figcaption id="map-help">' + escape(t('mapHelp')) +
     '</figcaption><a class="text-link" href="' + escape(asset(snapshot.image)) + '" target="_blank" rel="noopener noreferrer">' +
     escape(t('originalMap')) + '</a></figure>' : empty('mapEmpty');
-  return heading(t('map')) + '<section class="glass"><div class="map-header">' + toggle + (snapshot.image ? toolbar : '') +
+  return heading(t('map')) + '<section class="map-display"><div class="map-header">' + toggle + (snapshot.image ? toolbar : '') +
     '</div>' + figure + '</section>' + section('legend', say(local(snapshot.description)) +
     listed(snapshot.related, id => {
       const record = records.get(id)?.record;
@@ -255,7 +257,7 @@ function render(focus = false) {
 
   let html;
   if (page === 'overview') html = overview();
-  if (page === 'server') html = heading(t(page)) + connect() + section('philosophy', say(t('philosophyText')));
+  if (page === 'server') html = connect() + section('philosophy', say(t('philosophyText')));
   if (page === 'rules') html = ruleView();
   if (page === 'map') html = mapView(id);
   if (page === 'nations') html = current ? nationDetail(current) :
@@ -284,6 +286,7 @@ function render(focus = false) {
     const label = main.querySelector('#copy-label');
     try {
       await navigator.clipboard.writeText(site.address);
+      status.classList.add('sr-only');
       status.textContent = ui.copied;
       if (label) {
         label.textContent = ui.copied;
