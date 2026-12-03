@@ -1,0 +1,59 @@
+[
+  {
+    "id": "ECO-001",
+    "eventDate": "2026-12-03",
+    "recordedDate": "2026-12-03",
+    "createdDate": "2026-12-03",
+    "updatedDate": "2026-12-03",
+    "verification": "offer",
+    "status": "current",
+    "related": [],
+    "sources": [
+      "brief"
+    ],
+    "kind": "offer",
+    "title": {
+      "en": "Mending books offered",
+      "cs": "Nabídka knih Mending"
+    },
+    "description": {
+      "en": "Blackdeath0136 offered Mending books for eight diamonds per book.",
+      "cs": "Blackdeath0136 nabídl knihy Mending za osm diamantů za kus."
+    },
+    "item": "Mending",
+    "price": {
+      "amount": 8,
+      "unit": "diamond"
+    },
+    "transactionVerified": false
+  },
+  {
+    "id": "ECO-002",
+    "eventDate": "2026-12-03",
+    "recordedDate": "2026-12-03",
+    "createdDate": "2026-12-03",
+    "updatedDate": "2026-12-03",
+    "verification": "offer",
+    "status": "current",
+    "related": [],
+    "sources": [
+      "brief"
+    ],
+    "kind": "proposal",
+    "title": {
+      "en": "Mending book business proposed",
+      "cs": "Návrh obchodu s knihami Mending"
+    },
+    "description": {
+      "en": "Players discussed a Mending book business and suggested one to two diamond blocks per book.",
+      "cs": "Hráči diskutovali o obchodu s knihami Mending a navrhli cenu jednoho až dvou diamantových bloků za kus."
+    },
+    "item": "Mending",
+    "price": {
+      "min": 1,
+      "max": 2,
+      "unit": "diamond-block"
+    },
+    "transactionVerified": false
+  }
+]

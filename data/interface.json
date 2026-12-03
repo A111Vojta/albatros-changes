@@ -1,0 +1,535 @@
+{
+  "overview": [
+    "Overview",
+    "Přehled"
+  ],
+  "server": [
+    "Server Information",
+    "Informace o serveru"
+  ],
+  "map": [
+    "World Map",
+    "Mapa světa"
+  ],
+  "nations": [
+    "Nations",
+    "Státy"
+  ],
+  "diplomacy": [
+    "Diplomacy",
+    "Diplomacie"
+  ],
+  "conflicts": [
+    "Conflicts",
+    "Konflikty"
+  ],
+  "economy": [
+    "Economy",
+    "Ekonomika"
+  ],
+  "timeline": [
+    "Historical Timeline",
+    "Časová osa"
+  ],
+  "archives": [
+    "Archives",
+    "Archiv"
+  ],
+  "rules": [
+    "Server Rules",
+    "Pravidla serveru"
+  ],
+  "archive": [
+    "ALBATROS World Archive",
+    "ALBATROS · Archiv světa"
+  ],
+  "motto": [
+    "Every nation, every conflict, every decision. A world written by its players.",
+    "Každý stát, každý konflikt, každé rozhodnutí. Svět, který píší jeho hráči."
+  ],
+  "hero": [
+    "A world written by its players.",
+    "Svět, který píší jeho hráči."
+  ],
+  "heroText": [
+    "A community-run Minecraft world and a record of the nations, disputes and decisions taking shape within it.",
+    "Komunitní svět Minecraftu a archiv států, sporů a rozhodnutí, která v něm vznikají."
+  ],
+  "browse": [
+    "Explore the archive",
+    "Prozkoumat archiv"
+  ],
+  "philosophy": [
+    "The ALBATROS philosophy",
+    "Filozofie ALBATROSU"
+  ],
+  "philosophyText": [
+    "ALBATROS is a community-driven Minecraft anarchy server. Players shape the world, establish civilizations, form alliances, wage wars and build economies. Administration focuses on infrastructure stability, account security, prohibited modifications, technical abuse and applicable legal requirements. Player politics, territorial disputes, ordinary in-game theft and wars are generally left to players.",
+    "ALBATROS je komunitní anarchistický server Minecraftu. Hráči utvářejí svět, zakládají civilizace, uzavírají spojenectví, vedou války a budují ekonomiku. Administrace se zaměřuje na stabilitu infrastruktury, zabezpečení účtů, zakázané modifikace, technické zneužívání a platné právní požadavky. Politika, územní spory, běžné herní krádeže a války zpravidla zůstávají na hráčích."
+  ],
+  "neutral": [
+    "How to read the archive",
+    "Jak číst archiv"
+  ],
+  "neutralText": [
+    "The archive records player actions from a neutral position. Inclusion grants no administrative recognition, endorsement or protection. The owner, hosting operator and administration are separate roles. Political actions by an owner or administrator playing the game are personal player actions unless issued as an official administrative decision.",
+    "Archiv neutrálně zaznamenává jednání hráčů. Zápis neznamená uznání, podporu ani ochranu ze strany administrace. Majitel, provozovatel hostingu a administrace mají oddělené role. Politické jednání majitele či člena administrace ve hře je jednáním hráče, pokud nebylo vydáno jako oficiální správní rozhodnutí."
+  ],
+  "claimKinds": [
+    "Territorial claims, declared or provisional statehood, diplomatic recognition, disputes, and verified effective control are distinct. A claim alone establishes neither sovereignty nor control.",
+    "Územní nárok, vyhlášená či prozatímní státnost, diplomatické uznání, spor a ověřená faktická kontrola jsou odlišné. Samotný nárok nezakládá svrchovanost ani faktickou kontrolu."
+  ],
+  "connect": [
+    "Connect to ALBATROS",
+    "Připojení k ALBATROSU"
+  ],
+  "version": [
+    "Minecraft Java",
+    "Minecraft Java"
+  ],
+  "launch": [
+    "Launch date",
+    "Datum otevření"
+  ],
+  "age": [
+    "Server age",
+    "Věk serveru"
+  ],
+  "days": [
+    "days",
+    "dní"
+  ],
+  "status": [
+    "Live status",
+    "Živý stav"
+  ],
+  "unavailable": [
+    "Unavailable",
+    "Nedostupný"
+  ],
+  "latest": [
+    "Latest developments",
+    "Nejnovější události"
+  ],
+  "recentNations": [
+    "Recently documented nations",
+    "Nedávno doložené státy"
+  ],
+  "latestDiplomacy": [
+    "Latest diplomatic developments",
+    "Nejnovější diplomatické události"
+  ],
+  "viewAll": [
+    "View all",
+    "Zobrazit vše"
+  ],
+  "unknown": [
+    "Unknown",
+    "Neznámé"
+  ],
+  "none": [
+    "None documented",
+    "Nic nedoloženo"
+  ],
+  "empty": [
+    "No records match this view.",
+    "Tomuto výběru neodpovídají žádné záznamy."
+  ],
+  "search": [
+    "Search the archive",
+    "Hledat v archivu"
+  ],
+  "filter": [
+    "Filter",
+    "Filtrovat"
+  ],
+  "all": [
+    "All",
+    "Vše"
+  ],
+  "active": [
+    "Active",
+    "Aktivní"
+  ],
+  "declared": [
+    "Declared state",
+    "Vyhlášený stát"
+  ],
+  "provisional": [
+    "Provisional state",
+    "Prozatímní stát"
+  ],
+  "disputed": [
+    "Disputed",
+    "Sporné"
+  ],
+  "dissolved": [
+    "Dissolved",
+    "Zaniklé"
+  ],
+  "historical": [
+    "Historical",
+    "Historické"
+  ],
+  "recorded": [
+    "Recorded",
+    "Zaznamenáno"
+  ],
+  "happened": [
+    "Event date",
+    "Datum události"
+  ],
+  "documented": [
+    "Documented fact",
+    "Doložená skutečnost"
+  ],
+  "declaration": [
+    "Player declaration",
+    "Prohlášení hráčů"
+  ],
+  "claim": [
+    "Unverified claim",
+    "Neověřený nárok"
+  ],
+  "offer": [
+    "Offer or proposal",
+    "Nabídka či návrh"
+  ],
+  "allegation": [
+    "Player allegation",
+    "Tvrzení hráče"
+  ],
+  "interpretation": [
+    "Historical interpretation",
+    "Historický výklad"
+  ],
+  "verified": [
+    "Verified",
+    "Ověřeno"
+  ],
+  "unverified": [
+    "Unverified",
+    "Neověřeno"
+  ],
+  "current": [
+    "Current record",
+    "Aktuální záznam"
+  ],
+  "original": [
+    "Original declaration",
+    "Původní prohlášení"
+  ],
+  "sources": [
+    "Sources",
+    "Zdroje"
+  ],
+  "related": [
+    "Related records",
+    "Související záznamy"
+  ],
+  "founded": [
+    "Established",
+    "Založení"
+  ],
+  "first": [
+    "First documented",
+    "První zmínka"
+  ],
+  "founder": [
+    "Founder",
+    "Zakladatel"
+  ],
+  "leader": [
+    "Leadership",
+    "Vedení"
+  ],
+  "government": [
+    "Government",
+    "Zřízení"
+  ],
+  "population": [
+    "Population",
+    "Počet členů"
+  ],
+  "capital": [
+    "Capital",
+    "Hlavní město"
+  ],
+  "claims": [
+    "Territorial claim",
+    "Územní nárok"
+  ],
+  "control": [
+    "Effective control",
+    "Faktická kontrola"
+  ],
+  "recognition": [
+    "Diplomatic recognition",
+    "Diplomatické uznání"
+  ],
+  "received": [
+    "Recognition received",
+    "Přijaté uznání"
+  ],
+  "granted": [
+    "Recognition granted",
+    "Udělené uznání"
+  ],
+  "allies": [
+    "Allies",
+    "Spojenci"
+  ],
+  "rivals": [
+    "Rivals",
+    "Rivalové"
+  ],
+  "color": [
+    "Map color",
+    "Barva na mapě"
+  ],
+  "snapshot": [
+    "Historical snapshot",
+    "Historický snímek"
+  ],
+  "legend": [
+    "Claim legend",
+    "Legenda nároků"
+  ],
+  "mapHelp": [
+    "Zoom with the controls. Drag to pan, or use the arrow keys when the map is focused.",
+    "Přibližujte ovládacími prvky. Mapu posouvejte tažením nebo šipkami, když je vybraná."
+  ],
+  "zoomIn": [
+    "Zoom in",
+    "Přiblížit"
+  ],
+  "zoomOut": [
+    "Zoom out",
+    "Oddálit"
+  ],
+  "reset": [
+    "Reset map",
+    "Obnovit zobrazení"
+  ],
+  "originalMap": [
+    "Open full image",
+    "Otevřít celý snímek"
+  ],
+  "mapEmpty": [
+    "A map image has yet to be added to this record.",
+    "K tomuto záznamu zatím nebyl přidán snímek mapy."
+  ],
+  "relations": [
+    "Recorded diplomatic relations",
+    "Doložené diplomatické vztahy"
+  ],
+  "from": [
+    "Issuing entity",
+    "Vydávající útvar"
+  ],
+  "to": [
+    "Receiving entity",
+    "Přijímající útvar"
+  ],
+  "recognitionType": [
+    "Unilateral recognition",
+    "Jednostranné uznání"
+  ],
+  "mutual": [
+    "Mutual recognition",
+    "Vzájemné uznání"
+  ],
+  "alliance": [
+    "Alliance",
+    "Spojenectví"
+  ],
+  "nonaggression": [
+    "Non-aggression agreement",
+    "Dohoda o neútočení"
+  ],
+  "trade": [
+    "Trade agreement",
+    "Obchodní dohoda"
+  ],
+  "neutrality": [
+    "Neutrality",
+    "Neutralita"
+  ],
+  "dispute": [
+    "Territorial dispute",
+    "Územní spor"
+  ],
+  "war": [
+    "Formal war",
+    "Formální válka"
+  ],
+  "peace": [
+    "Peace treaty",
+    "Mírová smlouva"
+  ],
+  "breakdown": [
+    "Diplomatic breakdown",
+    "Přerušení vztahů"
+  ],
+  "warsEmpty": [
+    "No formal wars are documented.",
+    "Žádné formální války nejsou doložené."
+  ],
+  "participants": [
+    "Documented participants",
+    "Doložení účastníci"
+  ],
+  "start": [
+    "Start",
+    "Začátek"
+  ],
+  "end": [
+    "End",
+    "Konec"
+  ],
+  "causes": [
+    "Causes",
+    "Příčiny"
+  ],
+  "outcome": [
+    "Outcome",
+    "Výsledek"
+  ],
+  "majorEvents": [
+    "Major events",
+    "Hlavní události"
+  ],
+  "territorialChanges": [
+    "Territorial changes",
+    "Územní změny"
+  ],
+  "peaceAgreements": [
+    "Peace agreements",
+    "Mírové dohody"
+  ],
+  "marketNote": [
+    "Offers and proposals are historical records. Market prices and completed sales require separate evidence.",
+    "Nabídky a návrhy jsou historické záznamy. Tržní ceny a dokončené prodeje vyžadují samostatné doložení."
+  ],
+  "priceEmpty": [
+    "There are too few verified transactions for a historical price chart.",
+    "Pro graf historických cen zatím není dost ověřených transakcí."
+  ],
+  "political": [
+    "Political history",
+    "Politické dějiny"
+  ],
+  "technology": [
+    "Technology and infrastructure",
+    "Technologie a infrastruktura"
+  ],
+  "community": [
+    "Community developments",
+    "Vývoj komunity"
+  ],
+  "day": [
+    "Day",
+    "Den"
+  ],
+  "metrics": [
+    "Archive statistics",
+    "Archiv ve statistice"
+  ],
+  "declaredCount": [
+    "Declared states",
+    "Vyhlášené státy"
+  ],
+  "provisionalCount": [
+    "Provisional states",
+    "Prozatímní státy"
+  ],
+  "entitiesCount": [
+    "Political entities",
+    "Politické útvary"
+  ],
+  "recognitionCount": [
+    "Diplomatic recognitions",
+    "Diplomatická uznání"
+  ],
+  "alliancesCount": [
+    "Formal alliances",
+    "Formální spojenectví"
+  ],
+  "warsCount": [
+    "Formal wars",
+    "Formální války"
+  ],
+  "disputesCount": [
+    "Territorial disputes",
+    "Územní spory"
+  ],
+  "mapsCount": [
+    "Map snapshots",
+    "Mapové snímky"
+  ],
+  "records": [
+    "Records",
+    "Záznamy"
+  ],
+  "back": [
+    "Back to registry",
+    "Zpět do registru"
+  ],
+  "english": [
+    "English",
+    "English"
+  ],
+  "czech": [
+    "Čeština",
+    "Čeština"
+  ],
+  "navigation": [
+    "Main navigation",
+    "Hlavní navigace"
+  ],
+  "skip": [
+    "Skip to content",
+    "Přeskočit na obsah"
+  ],
+  "footer": [
+    "Community Minecraft server · World Archive",
+    "Komunitní server Minecraft · Archiv světa"
+  ],
+  "business": [
+    "Businesses",
+    "Podniky"
+  ],
+  "shop": [
+    "Shops",
+    "Obchody"
+  ],
+  "route": [
+    "Trade routes",
+    "Obchodní trasy"
+  ],
+  "currency": [
+    "Currencies",
+    "Měny"
+  ],
+  "market": [
+    "Resource markets",
+    "Trhy se surovinami"
+  ],
+  "price": [
+    "Price observations",
+    "Cenové záznamy"
+  ],
+  "competition": [
+    "Economic competition",
+    "Hospodářská soutěž"
+  ],
+  "proposal": [
+    "Proposal",
+    "Návrh"
+  ],
+  "flag": ["Flag", "Vlajka"],
+  "historicalNames": [
+    "Former names",
+    "Dřívější názvy"
+  ]
+}

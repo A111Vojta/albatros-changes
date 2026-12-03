@@ -1,0 +1,85 @@
+[
+  {
+    "id": "ALB-001",
+    "eventDate": null,
+    "recordedDate": "2026-12-03",
+    "createdDate": "2026-12-03",
+    "updatedDate": "2026-12-03",
+    "verification": "declaration",
+    "status": "current",
+    "related": [],
+    "sources": [
+      "brief"
+    ],
+    "name": "Švýcarské smrčiny",
+    "state": "declared",
+    "disputed": true,
+    "color": "#ee464d",
+    "colorName": {
+      "en": "Red",
+      "cs": "Červená"
+    },
+    "founder": {
+      "en": "Server owner",
+      "cs": "Majitel serveru"
+    },
+    "leader": {
+      "en": "Not formally documented",
+      "cs": "Formálně nedoloženo"
+    },
+    "claim": {
+      "en": "Large red-outlined region on MAP-001. A mountainous interior, northern coastline, plains and forests.",
+      "cs": "Rozsáhlé území označené červeně na MAP-001. Hornaté vnitrozemí, severní pobřeží, pláně a lesy."
+    },
+    "declaration": "vyhlasujeme stat Svýcarske Smrčiny",
+    "control": "unverified",
+    "government": null,
+    "population": null,
+    "capital": null,
+    "flag": null,
+    "allies": [],
+    "rivals": [],
+    "established": null
+  },
+  {
+    "id": "ALB-002",
+    "eventDate": null,
+    "recordedDate": "2026-12-03",
+    "createdDate": "2026-12-03",
+    "updatedDate": "2026-12-03",
+    "verification": "declaration",
+    "status": "current",
+    "related": [],
+    "sources": [
+      "brief"
+    ],
+    "name": "Republika dýňového koláče",
+    "state": "provisional",
+    "color": "#121619",
+    "colorName": {
+      "en": "Black",
+      "cs": "Černá"
+    },
+    "founder": "Kosticka",
+    "government": {
+      "en": "Republic, as indicated by the name. Structure unverified.",
+      "cs": "Republika dle názvu. Uspořádání neověřeno."
+    },
+    "population": {
+      "en": "Two members at the announcement",
+      "cs": "Dva členové v době oznámení"
+    },
+    "claim": {
+      "en": "Small region immediately northwest of Švýcarské smrčiny, described as black-outlined in the declaration.",
+      "cs": "Malé území bezprostředně severozápadně od Švýcarských smrčin, v prohlášení popsané jako černě ohraničené."
+    },
+    "declaration": "Já zabírám to malé černé území vlevo nad švýcarskými smrčinami, jsme Republika Dýňového Koláče, ale zatím jenom dva, takže stát ještě vyhlášen není",
+    "control": "unverified",
+    "leader": null,
+    "capital": null,
+    "flag": null,
+    "allies": [],
+    "rivals": [],
+    "established": null
+  }
+]

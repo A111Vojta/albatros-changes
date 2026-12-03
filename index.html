@@ -1,127 +1,31 @@
 <!doctype html>
 <html lang="cs">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#070a12">
-    <meta name="description" content="ALBATROS · Minecraft 26.3 Vanilla. Otevření serveru 29. listopadu 2026 o půlnoci pražského času.">
-    <meta property="og:title" content="ALBATROS — Otevření serveru">
-    <meta property="og:description" content="ALBATROS · Minecraft 26.3 Vanilla. Otevření serveru 29. listopadu 2026 o půlnoci pražského času.">
-    <meta property="og:locale" content="cs_CZ">
-    <link rel="icon" type="image/webp" href="/albatross.webp">
-    <title>ALBATROS — Otevření serveru</title>
-    <script type="module" src="/src/main.ts"></script>
-  </head>
-  <body>
-    <span id="home" class="fragment-anchor" aria-hidden="true"></span>
-    <span id="rules" class="fragment-anchor" aria-hidden="true"></span>
-    <div class="backdrop" aria-hidden="true">
-      <div class="panorama"><canvas id="panorama"></canvas></div>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c1519">
+  <meta name="description" content="ALBATROS · Komunitní server Minecraft a archiv jeho států, map a dějin.">
+  <meta property="og:title" content="ALBATROS — Archiv světa">
+  <meta property="og:description" content="Svět, který píší jeho hráči. Mapy, státy, diplomacie a dějiny serveru ALBATROS.">
+  <link rel="icon" type="image/webp" href="/albatross.webp">
+  <title>ALBATROS — Archiv světa</title>
+  <script type="module" src="/src/archive.js"></script>
+</head>
+<body>
+  <a id="skip" class="skip" href="#content">Přeskočit na obsah</a>
+  <header class="masthead">
+    <div class="frame heading-row">
+      <a class="brand" href="#overview"><img src="/albatross.webp" alt="" width="40" height="40"><strong>ALBATROS</strong></a>
+      <div id="languages" class="languages" role="group" aria-label="Jazyk">
+        <button type="button" lang="cs" aria-label="Čeština" data-language="cs">CZ</button>
+        <button type="button" lang="en" aria-label="English" data-language="en">EN</button>
+      </div>
     </div>
-    <div class="launch-effects" aria-hidden="true">
-      <span class="launch-glow"></span>
-      <span class="launch-wave"></span>
-    </div>
-    <div class="site-shell">
-
-      <header class="site-header">
-        <a class="wordmark" href="#home" aria-label="ALBATROS">
-          <img src="/albatross.webp" alt="" width="32" height="32">
-          <span>ALBATROS</span>
-        </a>
-        <div class="languages" role="group" aria-label="Jazyk" id="languages">
-          <button type="button" lang="cs" data-language="cs" aria-label="Čeština" aria-pressed="true">CZ</button>
-          <span aria-hidden="true"></span>
-          <button type="button" lang="en" data-language="en" aria-label="English" aria-pressed="false">EN</button>
-        </div>
-      </header>
-
-      <main>
-        <div class="home-view">
-          <div class="hero">
-            <div class="identity" id="server-identity">
-              <img class="hero-icon" src="/albatross.webp" alt="" width="90" height="90" fetchpriority="high">
-              <h1>ALBATROS</h1>
-              <p id="server-version">Minecraft 26.3 · Vanilla</p>
-            </div>
-
-            <div class="launch-stage" id="launch-stage">
-              <section class="countdown" id="countdown" aria-labelledby="countdown-heading">
-                <h2 class="section-heading" id="countdown-heading" data-copy="countdown">Svět se otevírá za</h2>
-                <div class="clock" role="timer" aria-live="off">
-                  <div class="unit"><span class="digit">00</span><span class="unit-label" data-copy="days">Dny</span></div>
-                  <span aria-hidden="true" class="separator">:</span>
-                  <div class="unit"><span class="digit">00</span><span class="unit-label" data-copy="hours">Hodiny</span></div>
-                  <span aria-hidden="true" class="separator">:</span>
-                  <div class="unit"><span class="digit">00</span><span class="unit-label" data-copy="minutes">Min</span></div>
-                  <span aria-hidden="true" class="separator">:</span>
-                  <div class="unit"><span class="digit">00</span><span class="unit-label" data-copy="seconds">Sek</span></div>
-                </div>
-                <div class="panel-footer">
-                  <time id="launch-date" datetime="2026-11-29T00:00:00+01:00">29. listopadu 2026 · 00:00</time>
-                  <span class="timezone" data-copy="timezone">Pražský čas</span>
-                </div>
-              </section>
-
-              <section class="online" id="online" aria-labelledby="online-heading" hidden>
-                <h2 id="online-heading" data-copy="online">Server je nyní online</h2>
-                <div class="address-group glass">
-                  <label for="server-address" data-copy="address">Adresa serveru</label>
-                  <div class="address-line">
-                    <input readonly id="server-address" type="text" spellcheck="false" autocomplete="off">
-                    <button class="button copy-button" id="copy-address" type="button">
-                      <span class="copy-icon" aria-hidden="true"></span>
-                      <span id="copy-label" data-copy="copy">Kopírovat adresu</span>
-                    </button>
-                  </div>
-                  <p class="copy-message sr-only" id="copy-status" role="status"></p>
-                </div>
-              </section>
-            </div>
-
-            <div class="hero-links">
-              <a class="button discord" id="discord" href="https://discord.gg/sQ2kY4pkqq" target="_blank" rel="noopener noreferrer">
-                <span class="chat-icon" aria-hidden="true"></span>
-                <span data-copy="discord">Připojit se na Discord</span>
-              </a>
-              <a class="button map-button" id="map" href="https://pelican-panel.tail005a04.ts.net:10000/" target="_blank" rel="noopener noreferrer" aria-describedby="map-note" data-copy="mapOpen" hidden>Zobrazit živou mapu</a>
-              <a class="hero-link" id="rules-link" href="#rules" data-copy="rules">Pravidla serveru</a>
-            </div>
-            <p class="map-note" id="map-note" data-copy="mapNote" hidden>Mapa přes Tailscale funguje, když je server zapnutý.</p>
-            <noscript><p class="no-script">Pro zobrazení odpočtu zapni JavaScript.</p></noscript>
-            <p class="sr-only" id="launch-announcement" role="status"></p>
-            <div class="scene-controls">
-              <button type="button" class="sound-toggle" id="sound" hidden>Zapnout zvuk</button>
-              <button type="button" class="motion-toggle" id="motion" aria-label="Pozastavit panoramu" title="Pozastavit panoramu" hidden>
-                <span aria-hidden="true"></span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <section class="rules-view" aria-labelledby="rules-heading">
-          <div class="rules-section">
-            <a class="rules-back" href="#home" data-copy="backHome">Zpět na úvod</a>
-            <h1 id="rules-heading" tabindex="-1" data-copy="rules">Pravidla serveru</h1>
-            <ol class="rules-list">
-              <li>
-                <h2 data-copy="fairPlay">Hraní bez podvádění</h2>
-                <p data-copy="fairPlayText">Hacking je přísně zakázán. Platí to i pro X-ray, freecam a duplikování předmětů. TNT stroje a farmy jsou povolené. Předměty, které si pak necháte, je přísně zakázáno duplikovat.</p>
-                <p class="rule-penalty"><strong data-copy="ban">Za porušení tohoto pravidla následuje trvalý ban.</strong></p>
-              </li>
-              <li>
-                <h2 data-copy="invites">Pozvánky jen se svolením</h2>
-                <p data-copy="invitesText">Je zakázáno zvát kamarády bez svolení. Vždy se nejprve zeptejte.</p>
-              </li>
-            </ol>
-            <div class="world-notes">
-              <h2 data-copy="worldNotes">Stavění a postup ve světě</h2>
-              <p data-copy="worldBorder">Osady, státy a města doporučujeme stavět v okolí spawnu. Kvůli výkonu serveru má svět hranici 10 000 bloků, proto se nestěhujte příliš daleko.</p>
-              <p data-copy="worldProgress">Do Netheru zatím nechoďte a hru nespeedrunujte. Rozvíjejte Overworld. Na draka se půjde až po Vánocích.</p>
-            </div>
-          </div>
-        </section>
-      </main>
-    </div>
-  </body>
+    <nav id="navigation" class="frame navigation" aria-label="Hlavní navigace"></nav>
+  </header>
+  <main id="content" class="frame" tabindex="-1">
+    <noscript>Archiv ALBATROS vyžaduje JavaScript. <a href="https://discord.gg/sQ2kY4pkqq">Discord ALBATROS</a></noscript>
+  </main>
+  <footer id="footer" class="frame footer"></footer>
+</body>
 </html>

@@ -1,0 +1,169 @@
+[
+  {
+    "id": "EVT-001",
+    "eventDate": "2026-11-29",
+    "recordedDate": "2026-11-29",
+    "createdDate": "2026-11-29",
+    "updatedDate": "2026-11-29",
+    "verification": "documented",
+    "status": "current",
+    "related": [],
+    "sources": [
+      "brief"
+    ],
+    "kind": "server",
+    "title": {
+      "en": "The founding of ALBATROS",
+      "cs": "Založení ALBATROSU"
+    },
+    "description": {
+      "en": "ALBATROS officially launches, beginning the documented server era.",
+      "cs": "ALBATROS zahajuje provoz a začíná doložená historie serveru."
+    }
+  },
+  {
+    "id": "EVT-002",
+    "eventDate": "2026-11-29",
+    "recordedDate": "2026-11-29",
+    "createdDate": "2026-11-29",
+    "updatedDate": "2026-11-29",
+    "verification": "documented",
+    "status": "current",
+    "related": [],
+    "sources": [
+      "brief"
+    ],
+    "kind": "technology",
+    "title": {
+      "en": "The first security incident",
+      "cs": "První bezpečnostní incident"
+    },
+    "description": {
+      "en": "An account impersonation incident led to a temporary suspension of operations and a review of account security.",
+      "cs": "Incident s vydáváním se za jiné hráče vedl k dočasnému odstavení serveru a přezkoumání zabezpečení účtů."
+    }
+  },
+  {
+    "id": "EVT-003",
+    "eventDate": "2026-12-01",
+    "recordedDate": "2026-12-01",
+    "createdDate": "2026-12-01",
+    "updatedDate": "2026-12-01",
+    "verification": "documented",
+    "status": "current",
+    "related": [],
+    "sources": [
+      "brief"
+    ],
+    "kind": "server",
+    "title": {
+      "en": "The restoration of ALBATROS",
+      "cs": "Obnovení provozu ALBATROSU"
+    },
+    "description": {
+      "en": "Operations resumed after security improvements. Official Minecraft accounts can be verified automatically. Other players register through the administration.",
+      "cs": "Provoz byl obnoven po posílení zabezpečení. Oficiální účty Minecraft lze ověřit automaticky. Ostatní hráči se registrují u administrace."
+    }
+  },
+  {
+    "id": "EVT-004",
+    "eventDate": null,
+    "recordedDate": "2026-12-03",
+    "createdDate": "2026-12-03",
+    "updatedDate": "2026-12-03",
+    "verification": "declaration",
+    "status": "current",
+    "related": [
+      "ALB-001",
+      "ALB-002"
+    ],
+    "sources": [
+      "brief"
+    ],
+    "kind": "political",
+    "title": {
+      "en": "The emergence of nation-states",
+      "cs": "Vznik hráčských států"
+    },
+    "description": {
+      "en": "Švýcarské smrčiny declared statehood. Republika dýňového koláče announced its claim and provisional existence.",
+      "cs": "Švýcarské smrčiny vyhlásily stát. Republika dýňového koláče oznámila územní nárok a prozatímní existenci."
+    }
+  },
+  {
+    "id": "EVT-005",
+    "eventDate": null,
+    "recordedDate": "2026-12-03",
+    "createdDate": "2026-12-03",
+    "updatedDate": "2026-12-03",
+    "verification": "declaration",
+    "status": "current",
+    "related": [
+      "DIP-001",
+      "ALB-001",
+      "ALB-002"
+    ],
+    "sources": [
+      "brief"
+    ],
+    "kind": "diplomacy",
+    "title": {
+      "en": "First documented diplomatic recognition",
+      "cs": "První doložené diplomatické uznání"
+    },
+    "description": {
+      "en": "The first recorded recognition was unilateral.",
+      "cs": "První zaznamenané uznání bylo jednostranné."
+    }
+  },
+  {
+    "id": "EVT-006",
+    "eventDate": null,
+    "recordedDate": "2026-12-03",
+    "createdDate": "2026-12-03",
+    "updatedDate": "2026-12-03",
+    "verification": "claim",
+    "status": "current",
+    "related": [
+      "DIS-001",
+      "ALB-001"
+    ],
+    "sources": [
+      "brief"
+    ],
+    "kind": "conflicts",
+    "title": {
+      "en": "Spawn sovereignty dispute",
+      "cs": "Spor o svrchovanost nad spawnem"
+    },
+    "description": {
+      "en": "Players disagreed over ownership and territorial claims at spawn. Independent settlements began developing elsewhere.",
+      "cs": "Hráči se neshodli na vlastnictví spawnu a územních nárocích. Mimo spawn začaly vznikat nezávislé osady."
+    }
+  },
+  {
+    "id": "EVT-007",
+    "eventDate": null,
+    "recordedDate": "2026-12-03",
+    "createdDate": "2026-12-03",
+    "updatedDate": "2026-12-03",
+    "verification": "offer",
+    "status": "current",
+    "related": [
+      "ECO-001",
+      "ECO-002"
+    ],
+    "sources": [
+      "brief"
+    ],
+    "kind": "economy",
+    "title": {
+      "en": "The emergence of a player economy",
+      "cs": "Vznik hráčské ekonomiky"
+    },
+    "description": {
+      "en": "Offers involving Mending books and diamonds appear in the archive.",
+      "cs": "V archivu se objevují nabídky týkající se knih Mending a diamantů."
+    }
+  }
+]

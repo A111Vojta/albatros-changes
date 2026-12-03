@@ -1,0 +1,39 @@
+[
+  {
+    "id": "DIS-001",
+    "eventDate": null,
+    "recordedDate": "2026-12-03",
+    "createdDate": "2026-12-03",
+    "updatedDate": "2026-12-03",
+    "verification": "claim",
+    "status": "current",
+    "related": [
+      "ALB-001"
+    ],
+    "sources": [
+      "brief"
+    ],
+    "kind": "dispute",
+    "title": {
+      "en": "Spawn sovereignty dispute",
+      "cs": "Spor o svrchovanost nad spawnem"
+    },
+    "description": {
+      "en": "Players disagreed over ownership and territorial claims at spawn. Independent settlements began developing elsewhere.",
+      "cs": "Hráči se neshodli na vlastnictví spawnu a územních nárocích. Mimo spawn začaly vznikat nezávislé osady."
+    },
+    "start": null,
+    "end": null,
+    "participants": [
+      "ALB-001"
+    ],
+    "causes": {
+      "en": "Competing views on ownership of spawn.",
+      "cs": "Rozdílné názory na vlastnictví spawnu."
+    },
+    "majorEvents": [],
+    "territorialChanges": [],
+    "outcome": null,
+    "peaceAgreements": []
+  }
+]

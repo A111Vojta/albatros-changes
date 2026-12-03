@@ -1,49 +1,28 @@
-# ALBATROS
+# ALBATROS World Archive
 
-A single-page launch site for the ALBATROS Minecraft server. The countdown switches to the join screen at midnight on 29 November 2026 in Prague.
+The bilingual ALBATROS Minecraft information portal and historical archive. It builds to static files for GitHub Pages.
 
-## Run locally
+## Develop locally
 
-Install Node.js 24 LTS. Open a terminal in this folder and run:
+Use Node.js 24 and run `npm ci`, `npm test`, and `npm run dev`. Open the URL printed by Vite. Run `npm run build` for the production bundle. The [deployment guide](DEPLOY.md) covers the GitHub Pages base path and workflow.
 
-```sh
-npm ci
-npm run dev
-```
+## Maintain the archive
 
-Open the local URL Vite prints, normally [localhost:5173](http://localhost:5173/).
+Edit the structured JSON files under `data/`. Each public record has a permanent `id`, a `createdDate`, an `updatedDate`, a `recordedDate`, an `eventDate` (or `null` if uncertain), a `status`, verification metadata, and source references. Use ISO dates in `YYYY-MM-DD` format. Enter Czech and English text as `{ "cs": "...", "en": "..." }`. Enter names and original declarations verbatim. Reference only material appropriate for the public archive.
 
-| Development URL | Preview |
+| File | Records |
 | --- | --- |
-| [/?preview=countdown](http://localhost:5173/?preview=countdown) | Seven-hour countdown |
-| [/?preview=online](http://localhost:5173/?preview=online) | Join screen with copyable address, map and server rules |
-| [/?preview=transition](http://localhost:5173/?preview=transition) | Eight-second countdown and launch reveal |
-| [/?preview=countdown&panorama=static](http://localhost:5173/?preview=countdown&panorama=static) | Static banner fallback |
-| [/?preview=countdown#rules](http://localhost:5173/?preview=countdown#rules) | Dedicated server rules view |
+| `nations.json` | Nations, settlements, political entities and map colors. Use `declared` or `provisional` for statehood, and `current`, `dissolved` or `historical` for record status. Set `disputed` separately. Preserve the ID on renaming and add prior names to `formerNames`. |
+| `diplomacy.json` | Directed relations. Use `from` and `to` with nation IDs, or a `mutual` record for reciprocal recognition. |
+| `conflicts.json` | Wars and territorial disputes. Add participants, dates, causes, evidence and outcomes as documented. |
+| `economy.json` | Offers, proposals and commerce. The pricing chart appears when an item and unit have at least three verified dated transactions with numeric `price.amount`. |
+| `timeline.json` | Dated events. Categories are `server`, `political`, `diplomacy`, `conflicts`, `economy`, `technology` and `community`. |
+| `maps.json` | Map snapshots. Put each image under `public/maps/`, and use a relative `image` such as `maps/map-002.webp`. Add a new record and asset for each snapshot. |
+| `sources.json` | Source labels in both languages, keyed by stable source ID. |
+| `interface.json` | Website labels as `[English, Czech]` pairs. |
 
-These parameters are available in the development server. The production build uses the configured launch time.
+Set `related` to an array of existing record IDs and `sources` to an array of source IDs. A record referencing a nation appears automatically on that nation's profile. Missing information should use `null` or an empty array. Choose the most accurate `verification` value, such as `documented`, `declaration`, `claim`, `offer`, `allegation`, `interpretation` or `unverified`. Run the tests after adding records or assets. Connection details and the launch timestamp are in `src/config.ts`. Live status is marked unavailable until a dependable public data source is configured.
 
 ## Emergency operating mode
 
-Set `operatingMode` in `site-state.mjs` to `CODE_RED` and push to `main` to publish the emergency page. It takes precedence over the launch clock and all preview parameters. Update the emergency Czech copy in `emergency.html`.
-
-After the incident is resolved, manually change `operatingMode` to `NORMAL` and push to `main` to restore the regular site.
-
-
-## Change content and build
-
-- Edit the launch instant, version and links in `src/config.ts`.
-- Edit Czech and English interface strings, server rules and metadata in `src/locales.ts`. The default Czech copy is also present in `index.html`.
-- Replace the six optimized faces in `public/panorama/` in Minecraft order. The renderer preserves the orientation and 85° projection from the approved panorama preview.
-- The original albatross photo is in `public/albatross.webp`. The supplied mountain banner is in `public/banner.webp` and serves as the fallback background and social image.
-- `public/clock-tick.wav` contains one edited click with its natural decay. Use **Enable sound** to hear each tick and the separate `public/launch-sound.mp3` cue at zero.
-
-```sh
-npm test
-npm run build
-npm run preview
-```
-
-The production output is `dist/`. The join screen is scheduled and remains usable regardless of the Minecraft server's current state. The map button appears after launch and opens the map in a new tab. Map access depends on Tailscale permissions and the Minecraft server being up.
-
-See [DEPLOY.md](DEPLOY.md) for GitHub Pages setup.
+Set `operatingMode` in `site-state.mjs` to `CODE_RED` and push to `main` to deploy the emergency page. Edit the emergency copy in `emergency.html`. After the incident is resolved, manually set `operatingMode` to `NORMAL` and deploy again.

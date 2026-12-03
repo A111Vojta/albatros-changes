@@ -1,0 +1,27 @@
+[
+  {
+    "id": "MAP-001",
+    "eventDate": "2026-12-03",
+    "recordedDate": "2026-12-03",
+    "createdDate": "2026-12-03",
+    "updatedDate": "2026-12-03",
+    "verification": "claim",
+    "status": "current",
+    "related": [
+      "ALB-001",
+      "ALB-002"
+    ],
+    "sources": [
+      "map"
+    ],
+    "title": {
+      "en": "Early Territorial Claims",
+      "cs": "První územní nároky"
+    },
+    "description": {
+      "en": "The supplied snapshot shows the red outline. The black claim is described in the founding declaration and cannot be reliably traced from this copy. Effective control is unverified for both entities.",
+      "cs": "Na dodaném snímku je červený obrys. Černý nárok popisuje zakládající prohlášení a z této kopie jej nelze spolehlivě obkreslit. Faktická kontrola není ověřena u žádného z obou útvarů."
+    },
+    "image": "maps/map-001.webp"
+  }
+]

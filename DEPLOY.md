@@ -5,7 +5,7 @@
 3. Open the repository's **Settings → Pages**. Under **Build and deployment**, set **Source** to **GitHub Actions**.
 4. Push to `main` or go to **Actions → Deploy ALBATROS to GitHub Pages → Run workflow** if the first push already happened. The workflow installs dependencies, runs the tests, builds the site and deploys the static output.
 5. Open the URL reported by the deployment. A project repository uses `https://USERNAME.github.io/REPOSITORY/`. A repository named `USERNAME.github.io` uses `https://USERNAME.github.io/`. The workflow derives the matching Vite base path from the repository name.
-6. Check the page over HTTPS. Confirm the panorama, Czech and English, the Discord link, and the launch state that matches the current Prague time.
+6. Check the page over HTTPS. Confirm the Czech and English archive, server connection details, Discord link, map selector, and direct links to records.
 
 Use `PAGES_BASE` to reproduce a repository path locally in PowerShell:
 

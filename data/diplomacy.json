@@ -1,0 +1,30 @@
+[
+  {
+    "id": "DIP-001",
+    "eventDate": "2026-12-03",
+    "recordedDate": "2026-12-03",
+    "createdDate": "2026-12-03",
+    "updatedDate": "2026-12-03",
+    "verification": "declaration",
+    "status": "current",
+    "related": [
+      "ALB-001",
+      "ALB-002"
+    ],
+    "sources": [
+      "brief"
+    ],
+    "kind": "recognition",
+    "from": "ALB-001",
+    "to": "ALB-002",
+    "title": {
+      "en": "First documented diplomatic recognition",
+      "cs": "První doložené diplomatické uznání"
+    },
+    "description": {
+      "en": "Švýcarské smrčiny recognizes the independence of Republika dýňového koláče. This is unilateral recognition. It creates no formal alliance, reciprocal recognition or administrative protection.",
+      "cs": "Švýcarské smrčiny uznávají samostatnost Republiky dýňového koláče. Jde o jednostranné uznání bez formálního spojenectví, vzájemného uznání či správní ochrany."
+    },
+    "declaration": "my jako svycarske smrciny uznavaji samostatnost republiky dinoveho kolace"
+  }
+]

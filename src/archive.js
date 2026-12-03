@@ -1,0 +1,287 @@
+import '@fontsource-variable/manrope';
+import '@fontsource/ibm-plex-mono/latin-600.css';
+import './archive.css';
+import { site } from './config.ts';
+import { copy } from './locales.ts';
+import { archiveCounts, elapsedDays, nationMatches, newest, recordGroups } from './archive-model.js';
+import { wireMap } from './archive-map.js';
+import nations from '../data/nations.json';
+import diplomacy from '../data/diplomacy.json';
+import conflicts from '../data/conflicts.json';
+import economy from '../data/economy.json';
+import timeline from '../data/timeline.json';
+import map from '../data/maps.json';
+import sources from '../data/sources.json';
+import words from '../data/interface.json';
+
+const data = { nations, diplomacy, conflicts, economy, timeline, map };
+const records = new Map(recordGroups.flatMap(group => data[group].map(record => [record.id, { group, record }])));
+const nav = ['overview', 'server', 'map', 'nations', 'diplomacy', 'conflicts', 'economy', 'timeline', 'archives', 'rules'];
+const main = document.querySelector('#content');
+let language = 'cs';
+let disposeMap;
+try { if (localStorage.getItem('albatros-language') === 'en') language = 'en'; } catch { /* Optional storage. */ }
+
+const t = key => words[key]?.[language === 'en' ? 0 : 1] ?? key;
+const local = value => typeof value === 'string' || typeof value === 'number' ? value : value?.[language] ?? t('unknown');
+const escape = value => String(value ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
+const asset = path => import.meta.env.BASE_URL + path;
+const url = (group, id) => '#' + group + (id ? '/' + encodeURIComponent(id) : '');
+const link = (group, id, label, style = '') => '<a class="' + escape(style) + '" href="' + url(group, id) + '">' + escape(label) + '</a>';
+const heading = (title, intro = '') => '<header class="page-heading"><h1>' + escape(title) + '</h1>' + (intro ? '<p>' + escape(intro) + '</p>' : '') + '</header>';
+const date = value => value ? new Intl.DateTimeFormat(copy[language].locale, { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(value)) : t('unknown');
+const time = value => value ? '<time datetime="' + escape(value) + '">' + escape(date(value)) + '</time>' : escape(t('unknown'));
+const title = record => record.name ?? local(record.title);
+const badge = (text, tone = '') => '<span class="badge ' + escape(tone) + '">' + escape(text) + '</span>';
+const empty = (key = 'empty') => '<p class="empty">' + escape(t(key)) + '</p>';
+const say = text => '<p>' + escape(text) + '</p>';
+const section = (name, body, className = '') => '<section class="glass ' + className + '"><h2>' + escape(t(name)) + '</h2>' + body + '</section>';
+const recordLink = id => {
+  const entry = records.get(id);
+  return entry ? link(entry.group, id, title(entry.record)) : escape(t('unknown'));
+};
+const facts = rows => '<dl class="facts">' + rows.map(([key, value]) => '<div><dt>' + escape(t(key)) + '</dt><dd>' + value + '</dd></div>').join('') + '</dl>';
+const listed = (items, render = recordLink) => items?.length ? '<ul class="plain-list">' + items.map(item => '<li>' + render(item) + '</li>').join('') + '</ul>' : escape(t('none'));
+const recordList = entries => entries.length ? '<ul class="record-list">' + entries.map(record => {
+  const group = records.get(record.id).group;
+  return '<li>' + link(group, record.id, title(record)) + '<span>' + time(record.recordedDate) + '</span></li>';
+}).join('') + '</ul>' : empty();
+const quote = record => record.declaration ? '<h3>' + escape(t('original')) + '</h3><blockquote lang="cs">' + escape(record.declaration) + '</blockquote>' : '';
+const sourceList = record => '<details class="record-sources"><summary>' + escape(t('sources')) + '</summary>' +
+  listed(record.sources, id => escape(local(sources[id]))) + '</details>';
+const details = record => say(local(record.description)) + quote(record) + facts([
+  ['recorded', time(record.recordedDate)], ['happened', time(record.eventDate)],
+  ['status', badge(t(record.status))],
+]) + (record.related?.length ? '<h3>' + escape(t('related')) + '</h3>' + listed(record.related) : '') + sourceList(record);
+
+function connect() {
+  const ui = copy[language];
+  const dayCount = Math.max(0, elapsedDays(Date.now(), site.launch, site.timezone));
+  return '<section class="glass connect"><h2>' + escape(t('connect')) + '</h2>' +
+    '<label for="address">' + escape(ui.address) + '</label><div class="address"><input id="address" readonly value="' +
+    escape(site.address) + '"><button class="button" type="button" id="copy-address">' + escape(ui.copy) + '</button></div>' +
+    '<div id="copy-status" role="status" class="copy-status"></div><a class="button discord" href="' + escape(site.discord) +
+    '" target="_blank" rel="noopener noreferrer">' + escape(ui.discord) + '</a>' +
+    facts([['version', escape(site.version + ' · ' + site.mode)], ['launch', time(site.launch.slice(0,10))],
+      ['age', escape(dayCount + ' ' + t('days'))], ['status', escape(t('unavailable'))]]) + '</section>';
+}
+
+function overview() {
+  return '<div class="hero"><div><h1>ALBATROS</h1><p class="hero-lead">' + escape(t('hero')) +
+    '</p>' + say(t('heroText')) + link('archives', '', t('browse'), 'button primary') + '</div></div>' +
+    '<div class="overview-grid">' + connect() + section('latest', recordList(newest(timeline).slice(0, 4)) +
+    link('timeline', '', t('viewAll'), 'text-link')) + section('recentNations', recordList(newest(nations).slice(0, 3))) +
+    section('latestDiplomacy', recordList(newest(diplomacy).slice(0, 3))) + '</div>' +
+    section('philosophy', say(t('philosophyText')));
+}
+
+function metrics() {
+  return '<dl class="metrics">' + Object.entries(archiveCounts(data)).map(([key, count]) =>
+    '<div><dt>' + escape(t(key)) + '</dt><dd>' + count + '</dd></div>').join('') + '</dl>';
+}
+
+function toolbar(filters = [], withSearch = true) {
+  return '<div class="toolbar">' + (withSearch ? '<label>' + escape(t('search')) +
+    '<input id="filter-search" type="search" autocomplete="off"></label>' : '') +
+    (filters.length ? '<label>' + escape(t('filter')) + '<select id="filter-kind"><option value="all">' + escape(t('all')) +
+      '</option>' + filters.map(key => '<option value="' + escape(key) + '">' + escape(t(key)) + '</option>').join('') +
+      '</select></label>' : '') + '</div><div id="filtered" aria-live="polite"></div>';
+}
+
+function searchable(entries, draw, matcher = (record, filter) => filter === 'all' || record.kind === filter) {
+  const search = main.querySelector('#filter-search');
+  const select = main.querySelector('#filter-kind');
+  const results = main.querySelector('#filtered');
+  const normalize = value => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase();
+  const indexed = entries.map(record => [record, normalize([record.id, title(record), local(record.description),
+    record.declaration, local(record.claim), ...(record.formerNames ?? []), ...(record.related ?? []).map(id => {
+      const match = records.get(id);
+      return match && title(match.record);
+    })].filter(Boolean).join(' '))]);
+  const update = () => {
+    const query = normalize(search?.value.trim() || '');
+    results.innerHTML = draw(indexed.filter(([record, text]) => matcher(record, select?.value || 'all') && text.includes(query))
+      .map(([record]) => record));
+  };
+  search?.addEventListener('input', update);
+  select?.addEventListener('change', update);
+  update();
+}
+
+function nationCard(record) {
+  return '<article class="glass nation-card"><div class="metadata"><span>' + escape(record.id) + '</span>' +
+    badge(t(record.state), record.state) + (record.disputed ? badge(t('disputed'), 'disputed') : '') +
+    '</div><h2>' + link('nations', record.id, record.name) + '</h2>' + say(local(record.claim)) +
+    '<small>' + escape(t('first')) + ' · ' + time(record.recordedDate) + '</small></article>';
+}
+
+function nationDetail(record) {
+  const related = recordGroups.filter(group => group !== 'nations').flatMap(group =>
+    data[group].filter(entry => entry.related?.includes(record.id)));
+  const recognized = (direction, other) => [...new Set(diplomacy.flatMap(entry =>
+    (entry.kind === 'recognition' || entry.kind === 'mutual') && entry[direction] === record.id ? [entry[other]] :
+    entry.kind === 'mutual' && entry[other] === record.id ? [entry[direction]] : []))];
+  const flag = record.flag ? '<img class="flag" alt="" src="' + escape(asset(record.flag)) + '">' : '';
+  return link('nations', '', t('back'), 'text-link breadcrumb') + heading(record.name, record.id) +
+    '<section class="glass"><div class="metadata">' + badge(t(record.state), record.state) +
+    badge(t(record.verification)) + (record.status !== 'current' ? badge(t(record.status)) : '') + (record.disputed ? badge(t('disputed'), 'disputed') : '') + '</div>' +
+    facts([['first', time(record.recordedDate)], ['founded', time(record.established ?? record.eventDate)],
+      ...['founder', 'leader', 'government', 'population', 'capital'].map(key => [key, escape(local(record[key]))]),
+      ['flag', flag || escape(t('unknown'))], ['color', swatch(record) + ' ' + escape(local(record.colorName))],
+      ['control', escape(t(record.control))], ['received', listed(recognized('to', 'from'))],
+      ['granted', listed(recognized('from', 'to'))], ['allies', listed(record.allies)], ['rivals', listed(record.rivals)],
+      ...(record.formerNames?.length ? [['historicalNames', listed(record.formerNames, escape)]] : [])
+    ]) + '<h2>' + escape(t('claims')) + '</h2>' + say(local(record.claim)) + quote(record) + sourceList(record) + '</section>' +
+    section('related', recordList(newest(related)));
+}
+
+function swatch(record) {
+  const color = /^#[\da-f]{6}$/i.test(record.color ?? '') ? record.color : '#859499';
+  return '<span class="swatch" aria-hidden="true" style="--swatch:' + color + '"></span>';
+}
+
+function recordCard(record, selected) {
+  const kind = record.kind ? badge(t(record.kind === 'recognition' ? 'recognitionType' : record.kind)) : '';
+  let supplemental = '';
+  if (records.get(record.id).group === 'conflicts') {
+    supplemental = facts([['participants', listed(record.participants)], ['start', time(record.start)], ['end', time(record.end)],
+      ['causes', escape(local(record.causes))], ['majorEvents', listed(record.majorEvents)], ['territorialChanges', listed(record.territorialChanges, item => escape(local(item)))],
+      ['outcome', escape(local(record.outcome))], ['peaceAgreements', listed(record.peaceAgreements)]]);
+  }
+  return '<details class="glass record" ' + (selected ? 'open' : '') + '><summary><span class="record-title">' +
+    escape(title(record)) + '<small>' + escape(record.id) + ' · ' + time(record.recordedDate) +
+    (records.get(record.id).group === 'timeline' ? ' · ' + escape(t('day') + ' ' + elapsedDays(record.recordedDate + 'T12:00:00Z', site.launch, site.timezone)) : '') +
+    '</small></span><span class="metadata">' + kind + badge(t(record.verification)) + '</span></summary><div class="record-body">' +
+    details(record) + supplemental + '</div></details>';
+}
+
+function relations() {
+  const items = diplomacy.filter(record => record.from && record.to);
+  return section('relations', items.length ? '<ul class="relations">' + items.map(record =>
+    '<li><div><small>' + escape(t('from')) + '</small>' + recordLink(record.from) + '</div><div class="relation-type">' +
+    link('diplomacy', record.id, t(record.kind === 'recognition' ? 'recognitionType' : record.kind)) + '</div><div><small>' +
+    escape(t('to')) + '</small>' + recordLink(record.to) + '</div></li>').join('') + '</ul>' : empty());
+}
+
+function priceHistory() {
+  const series = Map.groupBy(economy.filter(record => record.transactionVerified && record.eventDate &&
+    Number.isFinite(record.price?.amount) && record.price.amount > 0),
+    record => record.item + ' · ' + record.price.unit);
+  const charts = [...series].filter(([, entries]) => entries.length >= 3);
+  return charts.length ? section('price', charts.map(([item, entries]) => {
+    const peak = Math.max(...entries.map(record => record.price.amount));
+    return '<h3>' + escape(item) + '</h3><ul class="price-bars">' + [...entries].sort((a, b) => a.eventDate.localeCompare(b.eventDate))
+      .map(record => '<li>' + time(record.eventDate) + '<meter min="0" max="' + peak + '" value="' +
+        record.price.amount + '" aria-label="' + escape(item) + '"></meter><span>' + record.price.amount + '</span></li>').join('') + '</ul>';
+  }).join('')) : section('price', empty('priceEmpty'));
+}
+
+function mapView(id) {
+  const snapshots = newest(map);
+  const snapshot = snapshots.find(record => record.id === id) ?? snapshots[0];
+  if (!snapshot) return heading(t('map')) + section('snapshot', empty('mapEmpty'));
+  const toggle = '<label>' + escape(t('snapshot')) + '<select id="snapshot">' + snapshots.map(record =>
+    '<option value="' + escape(record.id) + '" ' + (record === snapshot ? 'selected' : '') + '>' +
+    escape(record.id + ' · ' + title(record) + ' · ' + date(record.recordedDate)) + '</option>').join('') + '</select></label>';
+  const toolbar = '<div class="map-tools"><button type="button" data-map="out" aria-label="' + escape(t('zoomOut')) +
+    '">−</button><button type="button" data-map="in" aria-label="' + escape(t('zoomIn')) +
+    '">+</button><button type="button" data-map="reset">' + escape(t('reset')) +
+    '</button></div>';
+  const figure = snapshot.image ? '<figure><div id="map-viewport" class="map-viewport" tabindex="0" aria-label="' + escape(title(snapshot)) +
+    '" aria-describedby="map-help"><img id="map-image" draggable="false" alt="' + escape(title(snapshot)) +
+    '" src="' + escape(asset(snapshot.image)) + '"></div><figcaption id="map-help">' + escape(t('mapHelp')) +
+    '</figcaption><a class="text-link" href="' + escape(asset(snapshot.image)) + '" target="_blank" rel="noopener noreferrer">' +
+    escape(t('originalMap')) + '</a></figure>' : empty('mapEmpty');
+  return heading(t('map')) + '<section class="glass"><div class="map-header">' + toggle + (snapshot.image ? toolbar : '') +
+    '</div>' + figure + '</section>' + section('legend', say(local(snapshot.description)) +
+    listed(snapshot.related, id => {
+      const record = records.get(id)?.record;
+      return record ? swatch(record) + ' ' + recordLink(id) + ' · ' + escape(local(record.colorName)) + ' · ' + escape(t('claims')) : '';
+    }) + facts([['recorded', time(snapshot.recordedDate)], ['control', escape(t('unverified'))]]) + sourceList(snapshot));
+}
+
+function ruleView() {
+  const ui = copy[language];
+  return heading(ui.rules) + '<section class="glass rules"><ol><li><h2>' + escape(ui.fairPlay) +
+    '</h2>' + say(ui.fairPlayText) + say(ui.ban) + '</li><li><h2>' + escape(ui.invites) + '</h2>' +
+    say(ui.invitesText) + '</li></ol></section><section class="glass"><h2>' + escape(ui.worldNotes) +
+    '</h2>' + say(ui.worldBorder) + say(ui.worldProgress) + '</section>';
+}
+
+function route() {
+  const [sectionName, fragment] = location.hash.slice(1).split('/');
+  let id;
+  try { id = decodeURIComponent(fragment ?? ''); } catch { id = ''; }
+  return [nav.includes(sectionName) ? sectionName : 'overview', id];
+}
+
+function render(focus = false) {
+  disposeMap?.();
+  disposeMap = undefined;
+  const [page, id] = route();
+  const ui = copy[language];
+  const current = records.get(id)?.group === page ? records.get(id).record : null;
+  document.documentElement.lang = language;
+  document.title = (current ? title(current) : t(page)) + ' · ALBATROS';
+  document.querySelector('#skip').textContent = t('skip');
+  document.querySelector('#languages').setAttribute('aria-label', ui.language);
+  document.querySelectorAll('[data-language]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.language === language)));
+  const menu = document.querySelector('#navigation');
+  menu.setAttribute('aria-label', t('navigation'));
+  menu.innerHTML = nav.map(item => '<a href="' + url(item) + '"' +
+    (item === page ? ' aria-current="page"' : '') + '>' + escape(t(item)) + '</a>').join('');
+  document.querySelector('#footer').textContent = 'ALBATROS · ' + t('footer');
+
+  let html;
+  if (page === 'overview') html = overview();
+  if (page === 'server') html = heading(t(page)) + connect() + section('philosophy', say(t('philosophyText')));
+  if (page === 'rules') html = ruleView();
+  if (page === 'map') html = mapView(id);
+  if (page === 'nations') html = current ? nationDetail(current) :
+    heading(t(page)) + toolbar(['active', 'provisional', 'disputed', 'dissolved', 'historical']);
+  if (page === 'archives') html = heading(t('archive'), t('motto')) + section('metrics', metrics()) +
+    section('neutral', say(t('neutralText')) + say(t('claimKinds'))) + '<h2 class="section-title">' + escape(t('records')) + '</h2>' + toolbar();
+  if (page === 'diplomacy') html = heading(t(page)) + relations() +
+    toolbar(['recognition', 'mutual', 'alliance', 'nonaggression', 'trade', 'neutrality', 'dispute', 'war', 'peace', 'breakdown']);
+  if (page === 'conflicts') html = heading(t(page)) + (conflicts.some(record => record.kind === 'war') ? '' : empty('warsEmpty')) + toolbar(['dispute', 'war']);
+  if (page === 'economy') html = heading(t(page), t('marketNote')) + toolbar(['offer', 'proposal', 'business', 'shop', 'route', 'currency', 'market', 'trade', 'price', 'competition']) + priceHistory();
+  if (page === 'timeline') html = heading(t(page)) + toolbar(['server', 'political', 'diplomacy', 'conflicts', 'economy', 'technology', 'community']);
+  main.innerHTML = html;
+  main.dataset.section = page;
+
+  if (page === 'nations' && !current) searchable(newest(nations), matching =>
+    matching.length ? '<div class="cards">' + matching.map(nationCard).join('') + '</div>' : empty(), nationMatches);
+  if (page === 'archives') searchable(newest([...records.values()].map(item => item.record)), recordList);
+  if (['diplomacy', 'conflicts', 'economy', 'timeline'].includes(page)) {
+    const history = page === 'timeline' ? [...timeline].sort((a, b) => a.recordedDate.localeCompare(b.recordedDate)) : newest(data[page]);
+    searchable(history, matching => matching.length ? '<div class="records ' + (page === 'timeline' ? 'timeline' : '') + '">' +
+      matching.map(record => recordCard(record, record.id === id)).join('') + '</div>' : empty());
+  }
+  main.querySelector('#snapshot')?.addEventListener('change', event => { location.hash = url('map', event.target.value); });
+  if (page === 'map') disposeMap = wireMap(main);
+  main.querySelector('#copy-address')?.addEventListener('click', async () => {
+    const status = main.querySelector('#copy-status');
+    try {
+      await navigator.clipboard.writeText(site.address);
+      status.textContent = ui.copied;
+    } catch {
+      main.querySelector('#address')?.select();
+      status.textContent = ui.copyHelp;
+    }
+  });
+  if (focus) {
+    window.scrollTo(0, 0);
+    main.focus({ preventScroll: true });
+  }
+}
+
+document.querySelector('#skip').addEventListener('click', event => { event.preventDefault(); main.focus(); });
+document.querySelector('#languages').addEventListener('click', event => {
+  const next = event.target.closest('button[data-language]')?.dataset.language;
+  if (!next || next === language) return;
+  language = next;
+  try { localStorage.setItem('albatros-language', next); } catch { /* Optional storage. */ }
+  render();
+});
+window.addEventListener('hashchange', () => render(true));
+render();
