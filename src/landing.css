@@ -82,7 +82,7 @@
   align-items: center;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: rgba(35, 36, 40, .48);
+  background: transparent;
 }
 
 .languages button {
@@ -99,7 +99,7 @@
   transition: background-color .2s, color .2s;
 }
 
-.languages button[aria-pressed='true'] { background: rgba(64, 65, 70, .52); color: var(--ice); }
+.languages button[aria-pressed='true'] { color: var(--snow); box-shadow: inset 0 -2px var(--ice); }
 .languages button:hover { color: white; }
 .languages > span { height: 13px; width: 1px; background: var(--line); }
 
@@ -176,14 +176,14 @@
   color: var(--snow);
   border: 1px solid rgba(236, 237, 241, .28);
   border-radius: 9px;
-  background: rgba(53, 54, 59, .54);
+  background: var(--control-fill);
   font-size: .83rem;
   font-weight: 800;
   text-decoration: none;
   transition: background-color .18s, border-color .18s, transform .18s;
 }
 
-.button:hover { background: rgba(64, 65, 70, .52); border-color: var(--steel); }
+.button:hover { background: var(--control-hover); border-color: var(--steel); }
 .button:active { transform: translateY(1px); }
 
 .chat-icon {
@@ -250,7 +250,7 @@
   padding: 10px 12px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: rgba(16, 17, 20, .55);
+  background: transparent;
   color: var(--snow);
   font-family: var(--mono);
   font-size: clamp(.76rem, 2.6vw, 1rem);
@@ -259,12 +259,12 @@
 .copy-button {
   flex: none;
   min-width: 162px;
-  background: rgba(225, 226, 229, .82);
-  color: #16171a;
-  border-color: #f1f1f2;
+  background: var(--control-fill);
+  color: var(--snow);
+  border-color: var(--control-line);
 }
 
-.copy-button:hover { background: rgba(244, 244, 246, .89); border-color: #f4f4f6; }
+.copy-button:hover { background: var(--control-hover); border-color: var(--ice); }
 .copy-message:not(.sr-only) { margin-top: 7px; color: var(--ice); font-size: .76rem; text-align: left; }
 
 .copy-icon {
@@ -322,11 +322,11 @@
   height: 44px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: rgba(35, 36, 39, .56);
+  background: rgba(27, 28, 31, .23);
   color: var(--silver);
 }
 
-.scene-controls button:hover { background: rgba(64, 65, 70, .52); color: var(--ice); }
+.scene-controls button:hover { background: var(--control-hover); color: var(--ice); }
 .motion-toggle { display: grid; width: 44px; place-items: center; }
 .motion-toggle span { width: 10px; height: 12px; border-inline: 2px solid currentColor; }
 .motion-toggle[data-paused='true'] span { height: 0; width: 0; border: 6px solid transparent; border-left: 9px solid currentColor; border-right: 0; }
