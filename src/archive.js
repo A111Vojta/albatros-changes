@@ -1,6 +1,7 @@
 import '@fontsource-variable/manrope';
 import '@fontsource/ibm-plex-mono/latin-600.css';
 import './archive.css';
+import './landing.css';
 import { site } from './config.ts';
 import { copy } from './locales.ts';
 import { archiveCounts, elapsedDays, nationMatches, newest, recordGroups } from './archive-model.js';
@@ -20,6 +21,18 @@ const nav = ['overview', 'server', 'map', 'nations', 'diplomacy', 'conflicts', '
 const main = document.querySelector('#content');
 let language = 'cs';
 let disposeMap;
+let panoramaStarted = false;
+let panoramaPaused = false;
+let copyTimer;
+const motion = document.querySelector('#motion');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+function labelMotion() {
+  const label = t(panoramaPaused ? 'resume' : 'pause');
+  motion.dataset.paused = String(panoramaPaused);
+  motion.setAttribute('aria-label', label);
+  motion.title = label;
+}
 try { if (localStorage.getItem('albatros-language') === 'en') language = 'en'; } catch { /* Optional storage. */ }
 
 const t = key => words[key]?.[language === 'en' ? 0 : 1] ?? key;
@@ -67,13 +80,27 @@ function connect() {
 }
 
 function overview() {
-  return '<div class="hero"><div><h1>ALBATROS</h1><p class="hero-lead">' + escape(t('hero')) +
-    '</p>' + say(t('heroText')) + link('archives', '', t('browse'), 'button primary') + '</div></div>' +
-    '<div class="overview-grid">' + connect() + section('latest', recordList(newest(timeline).slice(0, 4)) +
-    link('timeline', '', t('viewAll'), 'text-link')) + section('recentNations', recordList(newest(nations).slice(0, 3))) +
-    section('latestDiplomacy', recordList(newest(diplomacy).slice(0, 3))) + '</div>' +
-    section('philosophy', say(t('philosophyText')));
+  const ui = copy[language];
+  return '<div class="hero"><div class="identity"><img class="hero-icon" src="' + escape(asset('albatross.webp')) +
+    '" alt="" width="90" height="90" fetchpriority="high"><h1>ALBATROS</h1><p>Minecraft ' +
+    escape(site.version + ' · ' + site.mode) + '</p></div>' +
+    '<section class="online" aria-labelledby="connect-heading"><h2 id="connect-heading">' + escape(t('join')) +
+    '</h2><div class="address-group glass"><label for="address">' + escape(ui.address) +
+    '</label><div class="address-line"><input id="address" readonly spellcheck="false" value="' + escape(site.address) +
+    '"><button class="button copy-button" type="button" id="copy-address"><span class="copy-icon" aria-hidden="true"></span>' +
+    '<span id="copy-label">' + escape(ui.copy) + '</span></button></div><p id="copy-status" class="copy-message sr-only" role="status"></p>' +
+    '</div></section><div class="hero-links"><a class="button discord" href="' + escape(site.discord) +
+    '" target="_blank" rel="noopener noreferrer"><span class="chat-icon" aria-hidden="true"></span>' + escape(ui.discord) +
+    '</a>' + link('map', '', t('map'), 'button map-button') + link('rules', '', ui.rules, 'hero-link') +
+    link('archives', '', t('archives'), 'hero-link') + '</div></div>';
 }
+
+function latest() {
+  return '<div class="overview-grid">' + section('latest', recordList(newest(timeline).slice(0, 4)) +
+    link('timeline', '', t('viewAll'), 'text-link')) + section('recentNations', recordList(newest(nations).slice(0, 3))) +
+    section('latestDiplomacy', recordList(newest(diplomacy).slice(0, 3))) + '</div>';
+}
+
 
 function metrics() {
   return '<dl class="metrics">' + Object.entries(archiveCounts(data)).map(([key, count]) =>
@@ -202,11 +229,15 @@ function mapView(id) {
 
 function ruleView() {
   const ui = copy[language];
-  return heading(ui.rules) + '<section class="glass rules"><ol><li><h2>' + escape(ui.fairPlay) +
-    '</h2>' + say(ui.fairPlayText) + say(ui.ban) + '</li><li><h2>' + escape(ui.invites) + '</h2>' +
-    say(ui.invitesText) + '</li></ol></section><section class="glass"><h2>' + escape(ui.worldNotes) +
-    '</h2>' + say(ui.worldBorder) + say(ui.worldProgress) + '</section>';
+  return '<section class="rules-view"><div class="rules-section">' +
+    link('overview', '', t('home'), 'rules-back') + '<h1>' + escape(ui.rules) +
+    '</h1><ol class="rules-list"><li><h2>' + escape(ui.fairPlay) +
+    '</h2>' + say(ui.fairPlayText) + '<p class="rule-penalty"><strong>' + escape(ui.ban) +
+    '</strong></p></li><li><h2>' + escape(ui.invites) + '</h2>' + say(ui.invitesText) +
+    '</li></ol><div class="world-notes"><h2>' + escape(ui.worldNotes) + '</h2>' +
+    say(ui.worldBorder) + say(ui.worldProgress) + '</div></div></section>';
 }
+
 
 function route() {
   const [sectionName, fragment] = location.hash.slice(1).split('/');
@@ -219,6 +250,8 @@ function render(focus = false) {
   disposeMap?.();
   disposeMap = undefined;
   const [page, id] = route();
+  document.body.dataset.view = page;
+  labelMotion();
   const ui = copy[language];
   const current = records.get(id)?.group === page ? records.get(id).record : null;
   document.documentElement.lang = language;
@@ -228,18 +261,31 @@ function render(focus = false) {
   document.querySelectorAll('[data-language]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.language === language)));
   const menu = document.querySelector('#navigation');
   menu.setAttribute('aria-label', t('navigation'));
+  menu.hidden = page === 'overview' || page === 'rules';
   menu.innerHTML = nav.map(item => '<a href="' + url(item) + '"' +
     (item === page ? ' aria-current="page"' : '') + '>' + escape(t(item)) + '</a>').join('');
-  document.querySelector('#footer').textContent = 'ALBATROS · ' + t('footer');
+  const footer = document.querySelector('#footer');
+  footer.hidden = menu.hidden;
+  footer.textContent = 'ALBATROS · ' + t('footer');
 
   let html;
-  if (page === 'overview') html = overview();
+  if (page === 'overview') {
+    html = overview();
+    if (!panoramaStarted) {
+      panoramaStarted = true;
+      void import('./panorama.ts').then(({ startPanorama }) =>
+        startPanorama(document.querySelector('#panorama'), motion, reducedMotion, paused => {
+          panoramaPaused = paused;
+          labelMotion();
+        })).catch(() => { /* Keep the banner fallback visible. */ });
+    }
+  }
   if (page === 'server') html = heading(t(page)) + connect() + section('philosophy', say(t('philosophyText')));
   if (page === 'rules') html = ruleView();
   if (page === 'map') html = mapView(id);
   if (page === 'nations') html = current ? nationDetail(current) :
     heading(t(page)) + toolbar(['active', 'provisional', 'disputed', 'dissolved', 'historical']);
-  if (page === 'archives') html = heading(t('archive'), t('motto')) + section('metrics', metrics()) +
+  if (page === 'archives') html = heading(t('archive'), t('motto')) + latest() + section('metrics', metrics()) +
     section('neutral', say(t('neutralText')) + say(t('claimKinds'))) + '<h2 class="section-title">' + escape(t('records')) + '</h2>' + toolbar();
   if (page === 'diplomacy') html = heading(t(page)) + relations() +
     toolbar(['recognition', 'mutual', 'alliance', 'nonaggression', 'trade', 'neutrality', 'dispute', 'war', 'peace', 'breakdown']);
@@ -261,11 +307,18 @@ function render(focus = false) {
   if (page === 'map') disposeMap = wireMap(main);
   main.querySelector('#copy-address')?.addEventListener('click', async () => {
     const status = main.querySelector('#copy-status');
+    const label = main.querySelector('#copy-label');
     try {
       await navigator.clipboard.writeText(site.address);
       status.textContent = ui.copied;
+      if (label) {
+        label.textContent = ui.copied;
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(() => { label.textContent = ui.copy; }, 1800);
+      }
     } catch {
       main.querySelector('#address')?.select();
+      status.classList.remove('sr-only');
       status.textContent = ui.copyHelp;
     }
   });

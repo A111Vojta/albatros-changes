@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0c1519">
+  <meta name="theme-color" content="#070a12">
   <meta name="description" content="ALBATROS · Komunitní server Minecraft a archiv jeho států, map a dějin.">
   <meta property="og:title" content="ALBATROS — Archiv světa">
   <meta property="og:description" content="Svět, který píší jeho hráči. Mapy, státy, diplomacie a dějiny serveru ALBATROS.">
@@ -13,19 +13,28 @@
 </head>
 <body>
   <a id="skip" class="skip" href="#content">Přeskočit na obsah</a>
-  <header class="masthead">
-    <div class="frame heading-row">
-      <a class="brand" href="#overview"><img src="/albatross.webp" alt="" width="40" height="40"><strong>ALBATROS</strong></a>
+  <div class="backdrop" aria-hidden="true">
+    <div class="panorama"><canvas id="panorama"></canvas></div>
+  </div>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="wordmark" href="#overview" aria-label="ALBATROS">
+        <img src="/albatross.webp" alt="" width="32" height="32"> ALBATROS
+      </a>
       <div id="languages" class="languages" role="group" aria-label="Jazyk">
         <button type="button" lang="cs" aria-label="Čeština" data-language="cs">CZ</button>
+        <span aria-hidden="true"></span>
         <button type="button" lang="en" aria-label="English" data-language="en">EN</button>
       </div>
+    </header>
+    <nav id="navigation" class="frame navigation" aria-label="Hlavní navigace" hidden></nav>
+    <div class="scene-controls">
+      <button type="button" class="motion-toggle" id="motion" hidden><span aria-hidden="true"></span></button>
     </div>
-    <nav id="navigation" class="frame navigation" aria-label="Hlavní navigace"></nav>
-  </header>
   <main id="content" class="frame" tabindex="-1">
     <noscript>Archiv ALBATROS vyžaduje JavaScript. <a href="https://discord.gg/sQ2kY4pkqq">Discord ALBATROS</a></noscript>
   </main>
   <footer id="footer" class="frame footer"></footer>
+  </div>
 </body>
 </html>
