@@ -128,7 +128,7 @@ export async function startPanorama(
     cancelAnimationFrame(frame);
     lastDraw = 0;
     toggle.hidden = preference.matches || !canvas.classList.contains('ready');
-    if (!toggle.hidden && !paused && !document.hidden && document.body.dataset.view === 'overview' && canvas.clientWidth) {
+    if (!toggle.hidden && !paused && !document.hidden && canvas.clientWidth) {
       frame = requestAnimationFrame(render);
     }
   }
@@ -141,10 +141,6 @@ export async function startPanorama(
   preference.addEventListener('change', updateMotion);
   document.addEventListener('visibilitychange', updateMotion);
   window.addEventListener('resize', resize);
-  window.addEventListener('hashchange', () => {
-    resize();
-    updateMotion();
-  });
   canvas.addEventListener('webglcontextlost', () => {
     canvas.classList.remove('ready');
     updateMotion();

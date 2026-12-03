@@ -21,7 +21,6 @@ const navLabels = { server: 'navServer', rules: 'navRules', timeline: 'navTimeli
 const main = document.querySelector('#content');
 let language = 'cs';
 let disposeMap;
-let panoramaStarted = false;
 let panoramaPaused = false;
 let copyTimer;
 const motion = document.querySelector('#motion');
@@ -107,7 +106,7 @@ function metrics() {
 }
 
 function toolbar(filters = [], withSearch = true) {
-  return '<div class="toolbar">' + (withSearch ? '<label>' + escape(t('search')) +
+  return '<div class="toolbar glass">' + (withSearch ? '<label>' + escape(t('search')) +
     '<input id="filter-search" type="search" autocomplete="off"></label>' : '') +
     (filters.length ? '<label>' + escape(t('filter')) + '<select id="filter-kind"><option value="all">' + escape(t('all')) +
       '</option>' + filters.map(key => '<option value="' + escape(key) + '">' + escape(t(key)) + '</option>').join('') +
@@ -218,8 +217,7 @@ function mapView(id) {
 
 function ruleView() {
   const ui = copy[language];
-  return '<section class="rules-view"><div class="rules-section">' +
-    link('overview', '', t('home'), 'rules-back') + '<h1>' + escape(ui.rules) +
+  return '<section class="rules-view"><div class="rules-section glass"><h1>' + escape(ui.rules) +
     '</h1><ol class="rules-list"><li><h2>' + escape(ui.fairPlay) +
     '</h2>' + say(ui.fairPlayText) + '<p class="rule-penalty"><strong>' + escape(ui.ban) +
     '</strong></p></li><li><h2>' + escape(ui.invites) + '</h2>' + say(ui.invitesText) +
@@ -239,7 +237,6 @@ function render(focus = false) {
   disposeMap?.();
   disposeMap = undefined;
   const [page, id] = route();
-  document.body.dataset.view = page;
   labelMotion();
   const ui = copy[language];
   const current = records.get(id)?.group === page ? records.get(id).record : null;
@@ -257,17 +254,7 @@ function render(focus = false) {
   footer.textContent = 'ALBATROS · ' + t('footer');
 
   let html;
-  if (page === 'overview') {
-    html = overview();
-    if (!panoramaStarted) {
-      panoramaStarted = true;
-      void import('./panorama.ts').then(({ startPanorama }) =>
-        startPanorama(document.querySelector('#panorama'), motion, reducedMotion, paused => {
-          panoramaPaused = paused;
-          labelMotion();
-        })).catch(() => { /* Keep the banner fallback visible. */ });
-    }
-  }
+  if (page === 'overview') html = overview();
   if (page === 'server') html = heading(t(page)) + connect() + section('philosophy', say(t('philosophyText')));
   if (page === 'rules') html = ruleView();
   if (page === 'map') html = mapView(id);
@@ -325,3 +312,9 @@ document.querySelector('#languages').addEventListener('click', event => {
 });
 window.addEventListener('hashchange', () => render(true));
 render();
+
+void import('./panorama.ts').then(({ startPanorama }) =>
+  startPanorama(document.querySelector('#panorama'), motion, reducedMotion, paused => {
+    panoramaPaused = paused;
+    labelMotion();
+  })).catch(() => { /* Keep the static panorama visible. */ });
