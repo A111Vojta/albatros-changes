@@ -1,8 +1,4 @@
 {
-  "navServer": [
-    "Server",
-    "Server"
-  ],
   "navRules": [
     "Rules",
     "Pravidla"
@@ -10,10 +6,6 @@
   "navTimeline": [
     "Timeline",
     "Časová osa"
-  ],
-  "join": [
-    "Join the server",
-    "Připojení k serveru"
   ],
   "pause": [
     "Pause panorama",
@@ -586,5 +578,13 @@
   "undocumented": [
     "Not documented",
     "Nedoloženo"
+  ],
+  "liveMap": [
+    "Live Minecraft map",
+    "Živá mapa Minecraftu"
+  ],
+  "liveMapNote": [
+    "The live map requires Tailscale and loads while the server is running.",
+    "Živá mapa vyžaduje Tailscale a načte se, když server běží."
   ]
 }

@@ -18,12 +18,13 @@ import words from '../data/interface.json';
 
 const data = { nations, diplomacy, conflicts, timeline, map };
 const records = new Map(recordGroups.flatMap(group => data[group].map(record => [record.id, { group, record }])));
-const nav = ['overview', 'server', 'rules', 'events', 'map', 'archives', 'nations', 'diplomacy', 'conflicts', 'timeline'];
-const navLabels = { server: 'navServer', rules: 'navRules', events: 'navEvents', timeline: 'navTimeline' };
+const nav = ['overview', 'rules', 'events', 'map', 'archives', 'nations', 'diplomacy', 'conflicts', 'timeline'];
+const navLabels = { rules: 'navRules', events: 'navEvents', timeline: 'navTimeline' };
 const main = document.querySelector('#content');
 let language = 'cs';
 let disposeMap;
 let disposeEvents;
+let disposeIsland;
 let panoramaPaused = false;
 let copyTimer;
 const motion = document.querySelector('#motion');
@@ -69,33 +70,41 @@ const details = record => say(local(record.description)) + quote(record) + facts
   ['status', badge(t(record.status))],
 ]) + (record.related?.length ? '<h3>' + escape(t('related')) + '</h3>' + listed(record.related) : '') + sourceList(record);
 
-function connect() {
-  const ui = copy[language];
-  const dayCount = Math.max(0, elapsedDays(Date.now(), site.launch, site.timezone));
-  return '<section class="glass connect">' + heading(t('server')) + '<h2>' + escape(t('connect')) + '</h2>' +
-    '<div class="server-address"><label for="address">' + escape(ui.address) +
-    '</label><div class="address-line"><input id="address" readonly spellcheck="false" value="' + escape(site.address) +
-    '"><button class="button copy-button" type="button" id="copy-address"><span class="copy-icon" aria-hidden="true"></span>' +
-    '<span id="copy-label">' + escape(ui.copy) + '</span></button></div>' +
-    '<p id="copy-status" class="copy-message sr-only" role="status"></p></div><a class="button discord" href="' + escape(site.discord) +
-    '" target="_blank" rel="noopener noreferrer">' + escape(ui.discord) + '</a>' +
-    facts([['version', escape(site.version + ' · ' + site.mode)], ['launch', time(site.launch.slice(0,10))],
-      ['age', escape(dayCount + ' ' + t('days'))], ['status', escape(t('unavailable'))]]) + '</section>';
+function liveMapLink() {
+  return '<a class="button live-map-link" href="' + escape(site.liveMap) +
+    '" target="_blank" rel="noopener noreferrer">' + escape(t('liveMap')) + '</a>';
 }
 
 function overview() {
   const ui = copy[language];
+  const dayCount = Math.max(0, elapsedDays(Date.now(), site.launch, site.timezone));
   return '<div class="hero"><div class="identity"><img class="hero-icon" src="' + escape(asset('albatross.webp')) +
     '" alt="" width="90" height="90" fetchpriority="high"><h1>ALBATROS</h1><p>Minecraft ' +
     escape(site.version + ' · ' + site.mode) + '</p></div>' +
-    '<section class="online" aria-labelledby="connect-heading"><h2 class="sr-only" id="connect-heading">' + escape(t('join')) +
-    '</h2><div class="address-group glass"><label for="address">' + escape(ui.address) +
-    '</label><div class="address-line"><input id="address" readonly spellcheck="false" value="' + escape(site.address) +
-    '"><button class="button copy-button" type="button" id="copy-address"><span class="copy-icon" aria-hidden="true"></span>' +
+    '<section class="server-summary glass" aria-label="' + escape(t('server')) + '">' +
+    '<label for="address">' + escape(ui.address) + '</label><div class="address-line"><input id="address" readonly spellcheck="false" value="' +
+    escape(site.address) + '"><button class="button copy-button" type="button" id="copy-address"><span class="copy-icon" aria-hidden="true"></span>' +
     '<span id="copy-label">' + escape(ui.copy) + '</span></button></div><p id="copy-status" class="copy-message sr-only" role="status"></p>' +
-    '</div></section><div class="hero-links"><a class="button discord" href="' + escape(site.discord) +
+    facts([['launch', time(site.launch.slice(0,10))], ['age', escape(dayCount + ' ' + t('days'))], ['status', escape(t('unavailable'))]]) +
+    '</section><div class="hero-links"><a class="button discord" href="' + escape(site.discord) +
     '" target="_blank" rel="noopener noreferrer"><span class="chat-icon" aria-hidden="true"></span>' + escape(ui.discord) +
-    '</a></div></div>';
+    '</a>' + liveMapLink() + '</div></div>' + section('philosophy', say(t('philosophyText')), 'home-philosophy');
+}
+
+function renderEventIsland() {
+  disposeIsland?.();
+  const island = document.querySelector('#event-island');
+  const now = Date.now();
+  const event = events.filter(record => Date.parse(record.startsAt) > now)
+    .sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt))[0];
+  island.hidden = !event;
+  island.innerHTML = event ? '<a href="' + url('events', event.id) + '" data-event-start="' + escape(event.startsAt) +
+    '"><span class="event-island-title">' + escape(local(event.title)) + '</span>' +
+    '<span class="event-island-time" data-countdown role="timer" aria-live="off">' +
+    ['days', 'hours', 'minutes', 'seconds'].map((unit, index) =>
+      (index === 0 ? '' : '<span aria-hidden="true">:</span>') + '<span data-unit="' + unit + '"></span>').join('') +
+    '</span></a>' : '';
+  disposeIsland = event ? wireEventCountdowns(island, renderEventIsland) : undefined;
 }
 
 function latest() {
@@ -253,7 +262,7 @@ function mapView(id) {
     '" src="' + escape(asset(snapshot.image)) + '"></div><figcaption id="map-help">' + escape(t('mapHelp')) +
     '</figcaption><a class="text-link" href="' + escape(asset(snapshot.image)) + '" target="_blank" rel="noopener noreferrer">' +
     escape(t('originalMap')) + '</a></figure>' : empty('mapEmpty');
-  return heading(t('map')) + '<section class="map-display"><div class="map-header">' + toggle + (snapshot.image ? toolbar : '') +
+  return heading(t('map')) + '<div class="map-live">' + liveMapLink() + say(t('liveMapNote')) + '</div><section class="map-display"><div class="map-header">' + toggle + (snapshot.image ? toolbar : '') +
     '</div>' + figure + '</section>' + section('legend', say(local(snapshot.description)) +
     listed(snapshot.related, id => {
       const record = records.get(id)?.record;
@@ -306,7 +315,6 @@ function render(focus = false) {
 
   let html;
   if (page === 'overview') html = overview();
-  if (page === 'server') html = connect() + section('philosophy', say(t('philosophyText')));
   if (page === 'rules') html = ruleView();
   if (page === 'events') html = eventsView();
   if (page === 'map') html = mapView(id);
@@ -331,7 +339,16 @@ function render(focus = false) {
   }
   main.querySelector('#snapshot')?.addEventListener('change', event => { location.hash = url('map', event.target.value); });
   if (page === 'map') disposeMap = wireMap(main);
-  if (page === 'events') disposeEvents = wireEventCountdowns(main);
+  if (page === 'events') {
+    disposeEvents = wireEventCountdowns(main);
+    const card = id && document.getElementById(id);
+    if (card?.matches('.event-card') && focus) {
+      card.tabIndex = -1;
+      card.focus({ preventScroll: true });
+      card.scrollIntoView({ block: 'nearest' });
+      return;
+    }
+  }
   main.querySelector('#copy-address')?.addEventListener('click', async () => {
     const status = main.querySelector('#copy-status');
     const label = main.querySelector('#copy-label');
@@ -363,9 +380,11 @@ document.querySelector('#languages').addEventListener('click', event => {
   language = next;
   try { localStorage.setItem('albatros-language', next); } catch { /* Optional storage. */ }
   render();
+  renderEventIsland();
 });
 window.addEventListener('hashchange', () => render(true));
 render();
+renderEventIsland();
 
 void import('./panorama.ts').then(({ startPanorama }) =>
   startPanorama(document.querySelector('#panorama'), motion, reducedMotion, paused => {

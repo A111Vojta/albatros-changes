@@ -8,7 +8,7 @@ export function timeRemaining(startsAt, now) {
   };
 }
 
-export function wireEventCountdowns(container) {
+export function wireEventCountdowns(container, onElapsed) {
   const events = [...container.querySelectorAll('[data-event-start]')].map(card => ({
     startsAt: card.dataset.eventStart,
     countdown: card.querySelector('[data-countdown]'),
@@ -20,7 +20,7 @@ export function wireEventCountdowns(container) {
     for (const { startsAt, countdown, elapsed } of events) {
       const started = Date.parse(startsAt) <= now;
       countdown.hidden = started;
-      elapsed.hidden = !started;
+      if (elapsed) elapsed.hidden = !started;
       if (started) continue;
       pending = true;
       for (const [unit, value] of Object.entries(timeRemaining(startsAt, now))) {
@@ -32,6 +32,7 @@ export function wireEventCountdowns(container) {
   let timer;
   const update = () => {
     if (tick()) timer = window.setTimeout(update, 1000 - Date.now() % 1000);
+    else if (onElapsed) timer = window.setTimeout(onElapsed, 0);
   };
   update();
   return () => window.clearTimeout(timer);
