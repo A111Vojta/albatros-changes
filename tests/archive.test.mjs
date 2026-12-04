@@ -40,7 +40,7 @@ test('archive records have unique IDs, valid dates, and resolvable public refere
 
 test('counts and filters follow the records and distinguish a dispute from a formal war', () => {
   const counts = archiveCounts(data);
-  assert.equal(counts.declaredCount, data.nations.filter(n => nationMatches(n, 'active')).length);
+  assert.equal(counts.officialCount, data.nations.filter(n => n.state === 'official' && nationMatches(n, 'active')).length);
   assert.equal(counts.provisionalCount, data.nations.filter(n => nationMatches(n, 'provisional')).length);
   assert.equal(counts.warsCount, data.conflicts.filter(row => row.kind === 'war').length);
   assert.equal(counts.mapsCount, data.map.filter(row => row.image).length);

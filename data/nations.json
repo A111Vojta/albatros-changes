@@ -4,15 +4,16 @@
     "eventDate": null,
     "recordedDate": "2026-12-03",
     "createdDate": "2026-12-03",
-    "updatedDate": "2026-12-03",
+    "updatedDate": "2026-12-04",
     "verification": "declaration",
     "status": "current",
     "related": [],
     "sources": [
-      "brief"
+      "brief",
+      "state-requirements-2026-12-04"
     ],
     "name": "Švýcarské smrčiny",
-    "state": "declared",
+    "state": "official",
     "disputed": true,
     "color": "#ee464d",
     "colorName": {

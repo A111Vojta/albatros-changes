@@ -170,24 +170,38 @@ function nationCard(record) {
     '<small>' + escape(t('first')) + ' · ' + time(record.recordedDate) + '</small></article>';
 }
 
+function stateRequirements() {
+  return section('stateRequirements', '<ul class="state-requirements">' +
+    ['requireMembers', 'requireTerritory', 'requirePresident', 'requireCapital']
+      .map(key => '<li>' + escape(t(key)) + '</li>').join('') + '</ul>');
+}
+
 function nationDetail(record) {
   const related = recordGroups.filter(group => group !== 'nations').flatMap(group =>
     data[group].filter(entry => entry.related?.includes(record.id)));
   const recognized = (direction, other) => [...new Set(diplomacy.flatMap(entry =>
     (entry.kind === 'recognition' || entry.kind === 'mutual') && entry[direction] === record.id ? [entry[other]] :
     entry.kind === 'mutual' && entry[other] === record.id ? [entry[direction]] : []))];
-  const flag = record.flag ? '<img class="flag" alt="" src="' + escape(asset(record.flag)) + '">' : '';
+  const members = record.members?.length ? escape(local(record.population ?? record.members.length)) + ' · ' +
+    record.members.map(escape).join(', ') : escape(record.population == null ? t('undocumented') : local(record.population));
+  const connections = [['received', recognized('to', 'from')], ['granted', recognized('from', 'to')],
+    ['allies', record.allies], ['rivals', record.rivals]].filter(([, ids]) => ids?.length);
   return link('nations', '', t('back'), 'text-link breadcrumb') + heading(record.name, record.id) +
-    '<section class="glass"><div class="metadata">' + badge(t(record.state), record.state) +
-    badge(t(record.verification)) + (record.status !== 'current' ? badge(t(record.status)) : '') + (record.disputed ? badge(t('disputed'), 'disputed') : '') + '</div>' +
-    facts([['first', time(record.recordedDate)], ['founded', time(record.established ?? record.eventDate)],
-      ...['founder', 'leader', 'government', 'population', 'capital'].map(key => [key, escape(local(record[key]))]),
-      ...(record.members?.length ? [['members', listed(record.members, escape)]] : []),
-      ['flag', flag || escape(t('unknown'))], ['color', (record.color ? swatch(record) + ' ' : '') + escape(local(record.colorName))],
-      ['control', escape(t(record.control))], ['received', listed(recognized('to', 'from'))],
-      ['granted', listed(recognized('from', 'to'))], ['allies', listed(record.allies)], ['rivals', listed(record.rivals)],
-      ...(record.formerNames?.length ? [['historicalNames', listed(record.formerNames, escape)]] : [])
-    ]) + '<h2>' + escape(t('claims')) + '</h2>' + say(local(record.claim)) + quote(record) + sourceList(record) + '</section>' +
+    '<section class="glass nation-profile"><div class="metadata">' + badge(t(record.state), record.state) +
+    (record.status !== 'current' ? badge(t(record.status)) : '') + (record.disputed ? badge(t('disputed'), 'disputed') : '') + '</div>' +
+    facts([
+      ['members', members],
+      ['president', escape(record.president ? local(record.president) : t('undocumented'))],
+      ['capital', escape(record.capital ? local(record.capital) : t('undocumented'))],
+      ['first', time(record.recordedDate)],
+      ...['founder', 'government'].filter(key => record[key]).map(key => [key, escape(local(record[key]))]),
+      ...(record.established ? [['founded', time(record.established)]] : []),
+      ...(record.flag ? [['flag', '<img class="flag" alt="" src="' + escape(asset(record.flag)) + '">']] : []),
+      ...connections.map(([key, ids]) => [key, listed(ids)]),
+      ...(record.formerNames?.length ? [['historicalNames', listed(record.formerNames, escape)]] : []),
+    ]) + '<h2>' + escape(t('claims')) + '</h2>' + say(local(record.claim)) +
+    (record.control ? '<p class="territorial-control">' + escape(t('control') + ' · ' + t(record.control)) + '</p>' : '') +
+    quote(record) + sourceList(record) + '</section>' +
     section('related', recordList(newest(related)));
 }
 
@@ -257,7 +271,7 @@ function ruleView() {
     '</h2>' + say(ui.fairPlayText) + '<p class="rule-penalty"><strong>' + escape(ui.ban) +
     '</strong></p></li><li><h2>' + escape(ui.invites) + '</h2>' + say(ui.invitesText) +
     '</li></ol><div class="world-notes"><h2>' + escape(ui.worldNotes) + '</h2>' +
-    say(ui.worldBorder) + say(ui.worldProgress) + '</div></div></section>';
+    say(ui.worldBorder) + say(ui.worldProgress) + '</div><p>' + link('nations', '', t('stateRequirements'), 'text-link') + '</p></div></section>';
 }
 
 
@@ -297,7 +311,7 @@ function render(focus = false) {
   if (page === 'events') html = eventsView();
   if (page === 'map') html = mapView(id);
   if (page === 'nations') html = current ? nationDetail(current) :
-    heading(t(page)) + toolbar(['active', 'provisional', 'disputed', 'dissolved', 'historical']);
+    heading(t(page)) + stateRequirements() + toolbar(['active', 'provisional', 'disputed', 'dissolved', 'historical']);
   if (page === 'archives') html = heading(t('archive'), t('motto')) + latest() + section('metrics', metrics()) +
     section('neutral', say(t('neutralText')) + say(t('claimKinds'))) + '<h2 class="section-title">' + escape(t('records')) + '</h2>' + toolbar();
   if (page === 'diplomacy') html = heading(t(page)) + relations() +

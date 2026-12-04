@@ -84,7 +84,7 @@ small, .metadata { color: var(--muted); }
 .metadata { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
 .metadata > span:first-child:not(.badge) { font: 600 .86rem var(--mono); }
 .badge { display: inline-block; border-radius: .45rem; border: 1px solid var(--line); padding: .28rem .5rem; color: var(--muted); font-size: .82rem; font-weight: 760; }
-.badge.declared { background: var(--control-fill); color: var(--accent); }
+.badge.official, .badge.declared { background: var(--control-fill); color: var(--accent); }
 .badge.disputed, .badge.provisional { background: rgba(153, 114, 75, .12); color: var(--gold); }
 .swatch { display: inline-block; width: .9rem; height: .9rem; background: var(--swatch); border: 1px solid #d8d9dc; border-radius: 3px; vertical-align: -.1em; }
 .flag { width: min(100%, 7rem); border-radius: .3rem; }
@@ -177,3 +177,13 @@ figcaption { margin-top: .52rem; color: var(--muted); font-size: .875rem; }
   .event-card--illustrated { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
   .event-card .event-art { aspect-ratio: 4 / 3; object-position: center 49%; }
 }
+
+.state-requirements {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .55rem 1.6rem;
+  padding-inline-start: 1.15rem;
+  margin-bottom: 0;
+  color: var(--muted);
+}
+.territorial-control { font-size: .88rem; }

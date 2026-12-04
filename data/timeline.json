@@ -166,5 +166,29 @@
       "en": "Tomas, Ondra, and Filip are listed as members. MAP-002 records the republic’s declared territory as that of a future state.",
       "cs": "Jako členové jsou uvedeni Tomas, Ondra a Filip. MAP-002 zachycuje vyhlášené území republiky jako území budoucího státu."
     }
+  },
+  {
+    "id": "EVT-009",
+    "eventDate": null,
+    "recordedDate": "2026-12-04",
+    "createdDate": "2026-12-04",
+    "updatedDate": "2026-12-04",
+    "verification": "documented",
+    "status": "current",
+    "related": [
+      "ALB-001"
+    ],
+    "sources": [
+      "state-requirements-2026-12-04"
+    ],
+    "kind": "political",
+    "title": {
+      "en": "Švýcarské smrčiny becomes an official state",
+      "cs": "Švýcarské smrčiny jsou oficiálním státem"
+    },
+    "description": {
+      "en": "Švýcarské smrčiny was confirmed as an official state. States now need at least three members, a territory, a president who represents them, and a main city.",
+      "cs": "Švýcarské smrčiny byly potvrzeny jako oficiální stát. Stát nyní musí mít nejméně tři členy, území, prezidenta, který jej zastupuje, a hlavní město."
+    }
   }
 ]

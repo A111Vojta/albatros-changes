@@ -12,7 +12,7 @@ Edit the structured JSON files under `data/`. Each public record has a permanent
 
 | File | Records |
 | --- | --- |
-| `nations.json` | Nations, settlements, political entities and map colors. Use `declared` or `provisional` for statehood, and `current`, `dissolved` or `historical` for record status. Set `disputed` separately. Preserve the ID on renaming and add prior names to `formerNames`. |
+| `nations.json` | Nations, settlements, political entities and map colors. Use `official`, `declared` or `provisional` for statehood. Set `population`, optional `members`, `claim`, `president` and `capital` when documented. Use `current`, `dissolved` or `historical` for record status. Set `disputed` separately. Preserve the ID on renaming and add prior names to `formerNames`. |
 | `diplomacy.json` | Directed relations. Use `from` and `to` with nation IDs, or a `mutual` record for reciprocal recognition. |
 | `conflicts.json` | Wars and territorial disputes. Add participants, dates, causes, evidence and outcomes as documented. |
 | `timeline.json` | Dated events. Categories are `server`, `political`, `diplomacy`, `conflicts`, `technology` and `community`. |

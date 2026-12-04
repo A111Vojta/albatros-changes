@@ -268,7 +268,7 @@
     "Počet členů"
   ],
   "capital": [
-    "Capital",
+    "Main city",
     "Hlavní město"
   ],
   "claims": [
@@ -443,10 +443,6 @@
     "Archive statistics",
     "Archiv ve statistice"
   ],
-  "declaredCount": [
-    "Declared states",
-    "Vyhlášené státy"
-  ],
   "provisionalCount": [
     "Provisional states",
     "Prozatímní státy"
@@ -554,5 +550,41 @@
   "members": [
     "Members",
     "Členové"
+  ],
+  "official": [
+    "Official state",
+    "Oficiální stát"
+  ],
+  "officialCount": [
+    "Official states",
+    "Oficiální státy"
+  ],
+  "stateRequirements": [
+    "State requirements",
+    "Podmínky státnosti"
+  ],
+  "requireMembers": [
+    "At least three members",
+    "Nejméně tři členové"
+  ],
+  "requireTerritory": [
+    "A territory",
+    "Vlastní území"
+  ],
+  "requirePresident": [
+    "A president who represents the state",
+    "Prezident, který stát zastupuje"
+  ],
+  "requireCapital": [
+    "A main city",
+    "Hlavní město"
+  ],
+  "president": [
+    "President (state representative)",
+    "Prezident (zástupce státu)"
+  ],
+  "undocumented": [
+    "Not documented",
+    "Nedoloženo"
   ]
 }
