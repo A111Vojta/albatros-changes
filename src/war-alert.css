@@ -17,6 +17,7 @@
 #war-alert:hover { border-color: var(--war-tone); }
 .war-scale { display: none; }
 .war-pill { font-size: .82rem; color: var(--war-tone); }
+.war-announcement { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
 .war-detail-scale { display: flex; gap: .4rem; }
 .war-scale span, .war-detail-scale span {
   display: grid;
