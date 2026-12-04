@@ -586,5 +586,9 @@
   "liveMapNote": [
     "The live map is available while the server is running.",
     "Živá mapa je dostupná, když server běží."
+  ],
+  "liveMapShort": [
+    "Live map",
+    "Živá mapa"
   ]
 }

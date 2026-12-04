@@ -70,9 +70,9 @@ const details = record => say(local(record.description)) + quote(record) + facts
   ['status', badge(t(record.status))],
 ]) + (record.related?.length ? '<h3>' + escape(t('related')) + '</h3>' + listed(record.related) : '') + sourceList(record);
 
-function liveMapLink() {
+function liveMapLink(label = t('liveMap')) {
   return '<a class="button live-map-link" href="' + escape(site.liveMap) +
-    '" target="_blank" rel="noopener noreferrer">' + escape(t('liveMap')) + '</a>';
+    '" target="_blank" rel="noopener noreferrer">' + escape(label) + '</a>';
 }
 
 function overview() {
@@ -83,12 +83,13 @@ function overview() {
     escape(site.version + ' · ' + site.mode) + '</p></div>' +
     '<section class="server-summary glass" aria-label="' + escape(t('server')) + '">' +
     '<label for="address">' + escape(ui.address) + '</label><div class="address-line"><input id="address" readonly spellcheck="false" value="' +
-    escape(site.address) + '"><button class="button copy-button" type="button" id="copy-address"><span class="copy-icon" aria-hidden="true"></span>' +
+    escape(site.address) + '"><button class="button copy-button" type="button" id="copy-address" aria-label="' + escape(ui.copy) + '"><span class="copy-icon" aria-hidden="true"></span>' +
     '<span id="copy-label">' + escape(ui.copy) + '</span></button></div><p id="copy-status" class="copy-message sr-only" role="status"></p>' +
     facts([['launch', time(site.launch.slice(0,10))], ['age', escape(dayCount + ' ' + t('days'))], ['status', escape(t('unavailable'))]]) +
     '</section><div class="hero-links"><a class="button discord" href="' + escape(site.discord) +
-    '" target="_blank" rel="noopener noreferrer"><span class="chat-icon" aria-hidden="true"></span>' + escape(ui.discord) +
-    '</a>' + liveMapLink() + '</div></div>' + section('philosophy', say(t('philosophyText')), 'home-philosophy');
+    '" target="_blank" rel="noopener noreferrer"><span class="chat-icon" aria-hidden="true"></span>Discord' +
+    '</a>' + liveMapLink(t('liveMapShort')) + '</div><details class="home-philosophy"><summary>' +
+    escape(t('philosophy')) + '</summary>' + say(t('philosophyText')) + '</details></div>';
 }
 
 function renderEventIsland() {
@@ -262,8 +263,8 @@ function mapView(id) {
     '" src="' + escape(asset(snapshot.image)) + '"></div><figcaption id="map-help">' + escape(t('mapHelp')) +
     '</figcaption><a class="text-link" href="' + escape(asset(snapshot.image)) + '" target="_blank" rel="noopener noreferrer">' +
     escape(t('originalMap')) + '</a></figure>' : empty('mapEmpty');
-  return heading(t('map')) + '<div class="map-live">' + liveMapLink() + say(t('liveMapNote')) + '</div><section class="map-display"><div class="map-header">' + toggle + (snapshot.image ? toolbar : '') +
-    '</div>' + figure + '</section>' + section('legend', say(local(snapshot.description)) +
+  return '<header class="map-page-heading"><h1>' + escape(t('map')) + '</h1>' + liveMapLink() + '</header><section class="map-display"><div class="map-header">' + toggle + (snapshot.image ? toolbar : '') +
+    '</div>' + figure + '<p class="map-live-note">' + escape(t('liveMapNote')) + '</p></section>' + section('legend', say(local(snapshot.description)) +
     listed(snapshot.related, id => {
       const record = records.get(id)?.record;
       if (!record) return '';
