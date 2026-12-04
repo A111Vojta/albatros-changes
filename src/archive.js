@@ -117,13 +117,16 @@ function eventsView() {
     return Number(first <= now) - Number(second <= now) || (first <= now ? second - first : first - second);
   });
   return heading(t('events')) + (ordered.length ? ordered.map(event =>
-    '<article class="glass event-card" id="' + escape(event.id) + '" data-event-start="' + escape(event.startsAt) +
-    '"><h2>' + escape(local(event.title)) + '</h2><p class="event-date"><time datetime="' + escape(event.startsAt) +
+    '<article class="glass event-card' + (event.image ? ' event-card--illustrated' : '') + '" id="' + escape(event.id) +
+    '" data-event-start="' + escape(event.startsAt) + '"><div class="event-info"><h2>' + escape(local(event.title)) +
+    '</h2><p class="event-date"><time datetime="' + escape(event.startsAt) +
     '">' + escape(format.format(new Date(event.startsAt))) + '</time> · ' + escape(t('pragueTime')) + '</p>' +
     say(local(event.description)) +
     '<dl class="event-countdown" data-countdown role="timer" aria-live="off" hidden>' +
     units.map(([unit, label]) => '<div><dt>' + escape(t(label)) + '</dt><dd data-unit="' + unit + '"></dd></div>').join('') +
-    '</dl><p data-elapsed role="status" hidden>' + escape(t('eventElapsed')) + '</p></article>'
+    '</dl><p data-elapsed role="status" hidden>' + escape(t('eventElapsed')) + '</p></div>' +
+    (event.image ? '<img class="event-art" src="' + escape(asset(event.image)) + '" alt="" width="720" height="900" decoding="async">' : '') +
+    '</article>'
   ).join('') : empty('eventEmpty'));
 }
 

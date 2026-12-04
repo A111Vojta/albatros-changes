@@ -24,7 +24,7 @@ Set `related` to an array of existing record IDs and `sources` to an array of so
 
 ## Schedule server events
 
-Add upcoming events to `data/events.json` with a permanent `id`, a `startsAt` ISO 8601 timestamp that includes the UTC offset, and Czech and English titles and descriptions. The Events page displays dates in Prague time and updates countdowns locally. When the scheduled time passes, the entry stays visible as a schedule record.
+Add upcoming events to `data/events.json` with a permanent `id`, a `startsAt` ISO 8601 timestamp that includes the UTC offset, and Czech and English titles and descriptions. An optional portrait image can be added under `public/events/` and referenced by its relative `image` path. The Events page displays dates in Prague time and updates countdowns locally. When the scheduled time passes, the entry stays visible as a schedule record.
 
 ## Emergency operating mode
 

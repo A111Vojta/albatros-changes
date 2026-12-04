@@ -5,13 +5,17 @@ import { timeRemaining } from '../src/events.js';
 
 const events = JSON.parse(await readFile(new URL('../data/events.json', import.meta.url), 'utf8'));
 
-test('scheduled events are localized and use explicit time zones', () => {
+test('scheduled events have localized text, explicit time zones, and valid artwork', async () => {
   const ids = new Set(events.map(event => event.id));
   assert.equal(ids.size, events.length);
-  for (const { startsAt, title, description } of events) {
+  for (const { startsAt, title, description, image } of events) {
     assert.match(startsAt, /(?:[+-]\d{2}:\d{2}|Z)$/);
     assert.ok(Number.isFinite(Date.parse(startsAt)));
     assert.ok(title.cs && title.en && description.cs && description.en);
+    if (image) {
+      assert.match(image, /^events\/[\w.-]+\.webp$/);
+      assert.ok((await readFile(new URL('../public/' + image, import.meta.url))).length > 0);
+    }
   }
   assert.equal(Date.parse(events.find(event => event.id === 'nether-opening').startsAt), Date.parse('2026-12-05T11:00:00Z'));
 });
