@@ -406,7 +406,7 @@
 .event-island-time [aria-hidden] { opacity: .6; }
 
 .server-summary .facts {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: .5rem .85rem;
   margin-top: 1rem;
   text-align: left;

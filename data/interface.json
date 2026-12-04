@@ -112,12 +112,8 @@
     "dní"
   ],
   "status": [
-    "Live status",
-    "Živý stav"
-  ],
-  "unavailable": [
-    "Unavailable",
-    "Nedostupný"
+    "Status",
+    "Stav"
   ],
   "latest": [
     "Latest developments",

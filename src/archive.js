@@ -85,7 +85,7 @@ function overview() {
     '<label for="address">' + escape(ui.address) + '</label><div class="address-line"><input id="address" readonly spellcheck="false" value="' +
     escape(site.address) + '"><button class="button copy-button" type="button" id="copy-address" aria-label="' + escape(ui.copy) + '"><span class="copy-icon" aria-hidden="true"></span>' +
     '<span id="copy-label">' + escape(ui.copy) + '</span></button></div><p id="copy-status" class="copy-message sr-only" role="status"></p>' +
-    facts([['launch', time(site.launch.slice(0,10))], ['age', escape(dayCount + ' ' + t('days'))], ['status', escape(t('unavailable'))]]) +
+    facts([['launch', time(site.launch.slice(0,10))], ['age', escape(dayCount + ' ' + t('days'))]]) +
     '</section><div class="hero-links"><a class="button discord" href="' + escape(site.discord) +
     '" target="_blank" rel="noopener noreferrer"><span class="chat-icon" aria-hidden="true"></span>Discord' +
     '</a>' + liveMapLink(t('liveMapShort')) + '</div><section class="home-philosophy"><h2>' +
