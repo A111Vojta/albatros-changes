@@ -132,3 +132,17 @@ figcaption { margin-top: .52rem; color: var(--muted); font-size: .875rem; }
   .relations li { grid-template-columns: minmax(0, 1fr); }
   .relation-type { text-align: start; }
 }
+
+#content[data-section="events"] { max-width: var(--reading-width); }
+.event-date { font-size: .94rem; font-weight: 720; }
+.event-countdown {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .55rem;
+  max-width: 24rem;
+  padding-top: .75rem;
+  border-top: 1px solid var(--line);
+}
+.event-countdown div { display: flex; flex-direction: column-reverse; gap: .1rem; }
+.event-countdown dt { color: var(--muted); font-size: .78rem; }
+.event-countdown dd { margin: 0; font: 600 clamp(1.35rem, 4.7vw, 2rem) var(--mono); font-variant-numeric: tabular-nums; }

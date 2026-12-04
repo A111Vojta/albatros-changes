@@ -514,5 +514,41 @@
   "claimNotShown": [
     "Boundary absent from this snapshot",
     "Hranice na tomto snímku chybí"
+  ],
+  "navEvents": [
+    "Events",
+    "Události"
+  ],
+  "events": [
+    "Next Events",
+    "Nadcházející události"
+  ],
+  "pragueTime": [
+    "Prague time",
+    "Pražský čas"
+  ],
+  "eventElapsed": [
+    "Scheduled time has passed.",
+    "Plánovaný čas již uplynul."
+  ],
+  "eventEmpty": [
+    "No events are scheduled.",
+    "Žádné události zatím nejsou naplánované."
+  ],
+  "eventDays": [
+    "Days",
+    "Dny"
+  ],
+  "eventHours": [
+    "Hours",
+    "Hodiny"
+  ],
+  "eventMinutes": [
+    "Minutes",
+    "Minuty"
+  ],
+  "eventSeconds": [
+    "Seconds",
+    "Sekundy"
   ]
 }

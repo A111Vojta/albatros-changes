@@ -22,6 +22,10 @@ Edit the structured JSON files under `data/`. Each public record has a permanent
 
 Set `related` to an array of existing record IDs and `sources` to an array of source IDs. A record referencing a nation appears automatically on that nation's profile. Missing information should use `null` or an empty array. Choose the most accurate `verification` value, such as `documented`, `declaration`, `claim`, `offer`, `allegation`, `interpretation` or `unverified`. Run the tests after adding records or assets. Connection details and the launch timestamp are in `src/config.ts`. Live status is marked unavailable until a dependable public data source is configured.
 
+## Schedule server events
+
+Add upcoming events to `data/events.json` with a permanent `id`, a `startsAt` ISO 8601 timestamp that includes the UTC offset, and Czech and English titles and descriptions. The Events page displays dates in Prague time and updates countdowns locally. When the scheduled time passes, the entry stays visible as a schedule record.
+
 ## Emergency operating mode
 
 Set `operatingMode` in `site-state.mjs` to `CODE_RED` and push to `main` to deploy the emergency page. Edit the emergency copy in `emergency.html`. After the incident is resolved, manually set `operatingMode` to `NORMAL` and deploy again.

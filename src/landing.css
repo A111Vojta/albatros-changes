@@ -392,8 +392,9 @@
 .navigation :focus-visible { outline-offset: -3px; }
 
 @media (max-width: 680px) {
-  .navigation { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-inline: .5rem; }
-  .navigation a { padding-inline: .24rem; }
+  .navigation { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); padding-inline: .5rem; }
+  .navigation a { grid-column: span 4; padding-inline: .24rem; }
+  .navigation a:nth-child(-n + 4) { grid-column: span 3; }
 }
 
 @media (max-width: 680px) and (max-height: 750px) {
