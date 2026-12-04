@@ -1,0 +1,9 @@
+{
+  "level": 5,
+  "updatedAt": null,
+  "reason": {
+    "cs": "Výchozí stav. Válečný stupeň nastavuje administrace podle dění na serveru.",
+    "en": "Initial level. The server admins set the alert based on events in the world."
+  },
+  "conflictId": null
+}

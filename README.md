@@ -20,11 +20,17 @@ Edit the structured JSON files under `data/`. Each public record has a permanent
 | `sources.json` | Source labels in both languages, keyed by stable source ID. |
 | `interface.json` | Website labels as `[English, Czech]` pairs. |
 
-Set `related` to an array of existing record IDs and `sources` to an array of source IDs. A record referencing a nation appears automatically on that nation's profile. Missing information should use `null` or an empty array. Choose the most accurate `verification` value, such as `documented`, `declaration`, `claim`, `offer`, `allegation`, `interpretation` or `unverified`. Run the tests after adding records or assets. Connection details and the launch timestamp are in `src/config.ts`. Live status is marked unavailable until a dependable public data source is configured.
+Set `related` to an array of existing record IDs and `sources` to an array of source IDs. A record referencing a nation appears automatically on that nation's profile. Missing information should use `null` or an empty array. Choose the most accurate `verification` value, such as `documented`, `declaration`, `claim`, `offer`, `allegation`, `interpretation` or `unverified`. Run the tests after adding records or assets. Connection details and the launch timestamp are in `src/config.ts`.
 
 ## Schedule server events
 
 Add upcoming events to `data/events.json` with a permanent `id`, a `startsAt` ISO 8601 timestamp that includes the UTC offset, and Czech and English titles and descriptions. An optional portrait image can be added under `public/events/` and referenced by its relative `image` path. The Events page displays dates in Prague time and updates countdowns locally. When the scheduled time passes, the entry stays visible as a schedule record.
+
+## Set the war alert
+
+Edit `public/war-status.json` and push to `main`. Set `level` to a number from 5 (calm) to 1 (war underway), enter the change time in `updatedAt` as ISO 8601 with a time zone, and write the reason in Czech and English. Set `conflictId` to a record ID from `data/conflicts.json` or leave it `null`.
+
+Open pages check for an update every 30 seconds while visible, once GitHub Pages publishes the file. The alert animates on a level change and plays a brief cue when the visitor has enabled sound in the alert panel for that page visit. The initial level loads quietly.
 
 ## Emergency operating mode
 

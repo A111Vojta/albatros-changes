@@ -36,6 +36,25 @@
     <noscript>Archiv ALBATROS vyžaduje JavaScript. <a href="https://discord.gg/sQ2kY4pkqq">Discord ALBATROS</a></noscript>
   </main>
   <footer id="footer" class="frame footer"></footer>
+  <button id="war-alert" type="button" aria-haspopup="dialog" aria-controls="war-details" hidden>
+    <span class="war-scale" aria-hidden="true">
+      <span data-level="5">5</span><span data-level="4">4</span><span data-level="3">3</span><span data-level="2">2</span><span data-level="1">1</span>
+    </span>
+    <span class="war-pill" aria-hidden="true"></span>
+    <span class="sr-only" role="status"></span>
+  </button>
+  <dialog id="war-details" aria-labelledby="war-title">
+    <header>
+      <h2 id="war-title"></h2>
+      <form method="dialog"><button class="war-close" type="submit" autofocus>×</button></form>
+    </header>
+    <div class="war-detail-scale" aria-hidden="true"></div>
+    <h3 class="war-heading"></h3>
+    <p class="war-reason"></p>
+    <time class="war-updated"></time>
+    <a class="war-link" hidden></a>
+    <button class="war-sound" type="button" aria-pressed="false"></button>
+  </dialog>
   </div>
 </body>
 </html>
