@@ -413,20 +413,38 @@
 }
 .server-summary .facts dt { font-size: clamp(.72rem, 1.4vw, .875rem); }
 .server-summary .facts dd { font-size: clamp(.79rem, 1.5vw, .95rem); }
-.home-philosophy { width: min(100%, 690px); margin-top: .65rem; }
-.home-philosophy summary {
-  width: fit-content;
-  min-height: 40px;
-  margin-inline: auto;
-  padding: .5rem;
-  color: var(--muted);
-  font-size: .88rem;
+.home-philosophy {
+  width: min(100%, 690px);
+  margin-top: clamp(1.35rem, 3.2vh, 2.1rem);
+  text-shadow: 0 2px 12px #111216;
 }
-.home-philosophy p { margin: .4rem auto 0; max-width: 62ch; font-size: .92rem; }
+.home-philosophy h2 {
+  color: var(--snow);
+  font-size: clamp(1.05rem, 2.3vw, 1.35rem);
+  font-weight: 850;
+  margin-bottom: .45rem;
+}
+.home-philosophy p {
+  margin-inline: auto;
+  max-width: 66ch;
+  color: var(--text);
+  font-size: clamp(.9rem, 1.5vw, .98rem);
+  font-weight: 650;
+  line-height: 1.6;
+}
 
 @media (max-width: 485px) {
   .site-header:has(.event-island:not([hidden])) .wordmark span { display: none; }
   .site-header:has(.event-island:not([hidden])) .languages button { min-width: 37px; padding-inline: .35rem; }
+}
+
+@media (min-width: 681px) and (max-height: 840px) {
+  .hero { padding-block: 1.15rem; }
+  .hero-icon { width: 58px; }
+  .hero .identity { margin-bottom: 1.15rem; }
+  .hero .identity h1 { font-size: clamp(2.4rem, 9vh, 4.35rem); }
+  .hero .identity p { margin-top: 8px; }
+  .hero .server-summary { padding-block: 1rem; }
 }
 
 @media (max-height: 700px) {

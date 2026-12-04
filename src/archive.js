@@ -88,8 +88,8 @@ function overview() {
     facts([['launch', time(site.launch.slice(0,10))], ['age', escape(dayCount + ' ' + t('days'))], ['status', escape(t('unavailable'))]]) +
     '</section><div class="hero-links"><a class="button discord" href="' + escape(site.discord) +
     '" target="_blank" rel="noopener noreferrer"><span class="chat-icon" aria-hidden="true"></span>Discord' +
-    '</a>' + liveMapLink(t('liveMapShort')) + '</div><details class="home-philosophy"><summary>' +
-    escape(t('philosophy')) + '</summary>' + say(t('philosophyText')) + '</details></div>';
+    '</a>' + liveMapLink(t('liveMapShort')) + '</div><section class="home-philosophy"><h2>' +
+    escape(t('philosophy')) + '</h2>' + say(t('philosophyText')) + '</section></div>';
 }
 
 function renderEventIsland() {
