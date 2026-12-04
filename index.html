@@ -36,6 +36,9 @@
     <noscript>Archiv ALBATROS vyžaduje JavaScript. <a href="https://discord.gg/sQ2kY4pkqq">Discord ALBATROS</a></noscript>
   </main>
   <footer id="footer" class="frame footer"></footer>
+  <button id="site-sound" type="button" aria-pressed="true" hidden>
+    <span class="speaker-icon" aria-hidden="true"></span>
+  </button>
   <button id="war-alert" type="button" aria-haspopup="dialog" aria-controls="war-details" hidden>
     <span class="war-scale" aria-hidden="true">
       <span data-level="5">5</span><span data-level="4">4</span><span data-level="3">3</span><span data-level="2">2</span><span data-level="1">1</span>
@@ -53,7 +56,6 @@
     <p class="war-reason"></p>
     <time class="war-updated"></time>
     <a class="war-link" hidden></a>
-    <button class="war-sound" type="button" aria-pressed="false"></button>
   </dialog>
   </div>
 </body>

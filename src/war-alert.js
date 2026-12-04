@@ -2,11 +2,11 @@ import './war-alert.css';
 
 const words = {
   cs: {
-    title: 'Válečný stupeň', close: 'Zavřít', sound: 'Zvuk při změně stupně', conflict: 'Zobrazit záznam konfliktu',
+    title: 'Válečný stupeň', close: 'Zavřít', conflict: 'Zobrazit záznam konfliktu',
     levels: ['', 'Probíhá válka', 'Hrozí válka', 'Zvýšené riziko', 'Napětí', 'Klid'],
   },
   en: {
-    title: 'War alert', close: 'Close', sound: 'Sound on level change', conflict: 'View conflict record',
+    title: 'War alert', close: 'Close', conflict: 'View conflict record',
     levels: ['', 'War underway', 'War imminent', 'Heightened risk', 'Tension', 'Calm'],
   },
 };
@@ -18,28 +18,9 @@ function validStatus(value) {
     (value.conflictId === null || (typeof value.conflictId === 'string' && /^[A-Z0-9-]+$/.test(value.conflictId)));
 }
 
-function cue(audio, previous, next) {
-  const start = audio.currentTime;
-  const pitches = next < previous ? [370, 555] : [555, 370];
-  pitches.forEach((pitch, index) => {
-    const time = start + index * .16;
-    const wave = audio.createOscillator();
-    const volume = audio.createGain();
-    wave.frequency.value = pitch;
-    volume.gain.setValueAtTime(0, time);
-    volume.gain.linearRampToValueAtTime(.055, time + .025);
-    volume.gain.linearRampToValueAtTime(0, time + .15);
-    wave.connect(volume);
-    volume.connect(audio.destination);
-    wave.start(time);
-    wave.stop(time + .16);
-  });
-}
-
-export function startWarAlert(endpoint) {
+export function startWarAlert(endpoint, cue) {
   const button = document.querySelector('#war-alert');
   const dialog = document.querySelector('#war-details');
-  const sound = dialog.querySelector('.war-sound');
   const cells = [...button.querySelectorAll('[data-level]')];
   const detailScale = dialog.querySelector('.war-detail-scale');
   detailScale.append(...cells.map(cell => cell.cloneNode(true)));
@@ -56,8 +37,6 @@ export function startWarAlert(endpoint) {
   let language = document.documentElement.lang;
   let status;
   let reading = false;
-  let audio;
-  let soundEnabled = false;
 
   function render(nextLanguage = language) {
     language = nextLanguage;
@@ -84,8 +63,6 @@ export function startWarAlert(endpoint) {
     link.hidden = conflictId === null;
     if (conflictId) link.href = '#conflicts/' + conflictId;
     link.textContent = text.conflict;
-    sound.textContent = text.sound;
-    sound.hidden = !window.AudioContext;
   }
 
   async function refresh() {
@@ -111,7 +88,7 @@ export function startWarAlert(endpoint) {
         }
         pill.animate([{ opacity: .48 }, { opacity: 1 }], { duration: 430 });
       }
-      if (soundEnabled && audio?.state === 'running') cue(audio, previous, next.level);
+      cue(previous, next.level);
     } catch { /* Keep the last valid status if the request fails. */ }
     finally { reading = false; }
   }
@@ -119,18 +96,6 @@ export function startWarAlert(endpoint) {
   button.addEventListener('click', () => dialog.showModal());
   link.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
-  sound.addEventListener('click', async () => {
-    sound.disabled = true;
-    try {
-      if (!soundEnabled) {
-        audio ??= new AudioContext();
-        await audio.resume();
-      }
-      soundEnabled = !soundEnabled;
-      sound.setAttribute('aria-pressed', String(soundEnabled));
-    } catch { /* Audio may be unavailable in the browser. */ }
-    finally { sound.disabled = false; }
-  });
   document.addEventListener('visibilitychange', refresh);
   window.setInterval(refresh, 30_000);
   void refresh();

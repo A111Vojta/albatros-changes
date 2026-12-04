@@ -9,7 +9,7 @@
 #war-alert {
   position: fixed;
   z-index: 3;
-  inset: auto auto max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  inset: auto auto max(14px, env(safe-area-inset-bottom)) calc(max(14px, env(safe-area-inset-left)) + 54px);
   padding: .3rem .85rem;
   border-radius: 2rem;
 }
@@ -26,7 +26,7 @@
   place-items: center;
   border: 1px solid transparent;
   border-radius: .4rem;
-  color: var(--muted);
+  color: color-mix(in srgb, var(--war-tone) 56%, var(--muted));
   font: 600 .9rem var(--mono);
 }
 
@@ -37,11 +37,11 @@
   box-shadow: inset 0 0 .45rem color-mix(in srgb, var(--war-tone) 30%, transparent);
 }
 
-#war-alert [data-level="5"], #war-alert[data-level="5"], #war-details [data-level="5"], #war-details[data-level="5"] { --war-tone: #e4edfa; }
-#war-alert [data-level="4"], #war-alert[data-level="4"], #war-details [data-level="4"], #war-details[data-level="4"] { --war-tone: #a3caff; }
-#war-alert [data-level="3"], #war-alert[data-level="3"], #war-details [data-level="3"], #war-details[data-level="3"] { --war-tone: #ffda7c; }
-#war-alert [data-level="2"], #war-alert[data-level="2"], #war-details [data-level="2"], #war-details[data-level="2"] { --war-tone: #ffad79; }
-#war-alert [data-level="1"], #war-alert[data-level="1"], #war-details [data-level="1"], #war-details[data-level="1"] { --war-tone: #ff8789; }
+:is(#war-alert, #war-details) [data-level="5"], :is(#war-alert, #war-details)[data-level="5"] { --war-tone: #83baff; }
+:is(#war-alert, #war-details) [data-level="4"], :is(#war-alert, #war-details)[data-level="4"] { --war-tone: #84e4a5; }
+:is(#war-alert, #war-details) [data-level="3"], :is(#war-alert, #war-details)[data-level="3"] { --war-tone: #ffda7c; }
+:is(#war-alert, #war-details) [data-level="2"], :is(#war-alert, #war-details)[data-level="2"] { --war-tone: #ff8789; }
+:is(#war-alert, #war-details) [data-level="1"], :is(#war-alert, #war-details)[data-level="1"] { --war-tone: #f5f7fb; }
 
 #war-details {
   width: min(24rem, calc(100% - 2rem));
@@ -58,8 +58,6 @@
 .war-heading { color: var(--war-tone); }
 .war-updated { display: block; color: var(--muted); font-size: .8rem; }
 .war-link { display: block; }
-.war-sound { width: 100%; }
-.war-sound[aria-pressed="true"] { border-color: var(--war-tone); color: var(--war-tone); }
 #war-alert[hidden], #war-details [hidden] { display: none; }
 
 @media (min-width: 87rem) and (min-height: 27rem) {
@@ -74,5 +72,5 @@
 }
 
 @media (max-width: 42rem) {
-  .site-shell:has(#war-alert:not([hidden])) { padding-bottom: 3.75rem; }
+  .site-shell:has(#war-alert:not([hidden]), #site-sound:not([hidden])) { padding-bottom: 3.75rem; }
 }

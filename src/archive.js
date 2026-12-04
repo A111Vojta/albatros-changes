@@ -8,6 +8,7 @@ import { archiveCounts, elapsedDays, nationMatches, newest, recordGroups } from 
 import { wireMap } from './archive-map.js';
 import { wireEventCountdowns } from './events.js';
 import { startWarAlert } from './war-alert.js';
+import { startSiteSound } from './site-sound.js';
 import events from '../data/events.json';
 import nations from '../data/nations.json';
 import diplomacy from '../data/diplomacy.json';
@@ -43,7 +44,8 @@ const t = key => words[key]?.[language === 'en' ? 0 : 1] ?? key;
 const local = value => typeof value === 'string' || typeof value === 'number' ? value : value?.[language] ?? t('unknown');
 const escape = value => String(value ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 const asset = path => import.meta.env.BASE_URL + path;
-const renderWarAlert = startWarAlert(asset('war-status.json'));
+const sound = startSiteSound(document.querySelector('#site-sound'));
+const renderWarAlert = startWarAlert(asset('war-status.json'), sound.warCue);
 const url = (group, id) => '#' + group + (id ? '/' + encodeURIComponent(id) : '');
 const link = (group, id, label, style = '') => '<a class="' + escape(style) + '" href="' + url(group, id) + '">' + escape(label) + '</a>';
 const heading = (title, intro = '') => '<header class="page-heading"><h1>' + escape(title) + '</h1>' + (intro ? '<p>' + escape(intro) + '</p>' : '') + '</header>';
@@ -304,6 +306,7 @@ function render(focus = false) {
   const ui = copy[language];
   const current = records.get(id)?.group === page ? records.get(id).record : null;
   document.documentElement.lang = language;
+  sound.render(language);
   renderWarAlert(language);
   document.title = (current ? title(current) : t(page)) + ' · ALBATROS';
   document.querySelector('#skip').textContent = t('skip');

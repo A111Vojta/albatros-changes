@@ -1,0 +1,74 @@
+import './site-sound.css';
+
+const storageKey = 'albatros-sound-muted';
+const labels = {
+  cs: { sound: 'Zvuky webu', mute: 'Vypnout zvuky', unmute: 'Zapnout zvuky' },
+  en: { sound: 'Site sounds', mute: 'Mute sounds', unmute: 'Enable sounds' },
+};
+
+export function startSiteSound(button) {
+  let muted = false;
+  let language = document.documentElement.lang;
+  let audio;
+  let output;
+  try { muted = localStorage.getItem(storageKey) === 'true'; } catch { /* Optional storage. */ }
+
+  function render(nextLanguage = language) {
+    language = nextLanguage;
+    const text = labels[language];
+    button.hidden = !window.AudioContext;
+    button.setAttribute('aria-pressed', String(!muted));
+    button.setAttribute('aria-label', text.sound);
+    button.title = muted ? text.unmute : text.mute;
+  }
+
+  async function unlock() {
+    if (muted || !window.AudioContext) return;
+    try {
+      if (!audio) {
+        audio = new AudioContext();
+        output = audio.createGain();
+        output.connect(audio.destination);
+      }
+      if (audio.state !== 'running') await audio.resume();
+    } catch { /* Audio can be blocked by browser settings. */ }
+  }
+
+  function play(pitches, duration, volume) {
+    if (muted || audio?.state !== 'running') return;
+    const now = audio.currentTime;
+    pitches.forEach((pitch, index) => {
+      const time = now + index * (duration + .015);
+      const wave = audio.createOscillator();
+      const note = audio.createGain();
+      wave.frequency.value = pitch;
+      note.gain.setValueAtTime(0, time);
+      note.gain.linearRampToValueAtTime(volume, time + duration * .2);
+      note.gain.linearRampToValueAtTime(0, time + duration);
+      wave.connect(note);
+      note.connect(output);
+      wave.start(time);
+      wave.stop(time + duration);
+    });
+  }
+
+  document.addEventListener('click', async event => {
+    if (button.contains(event.target) || muted) return;
+    const control = event.target.closest('a[href], button:not(:disabled)');
+    await unlock();
+    if (control) play([520], .055, .019);
+  }, { capture: true });
+
+  button.addEventListener('click', () => {
+    muted = !muted;
+    if (output) output.gain.value = Number(!muted);
+    try { localStorage.setItem(storageKey, String(muted)); } catch { /* Optional storage. */ }
+    render();
+    if (!muted) void unlock();
+  });
+
+  return {
+    render,
+    warCue(previous, next) { play(next < previous ? [370, 555] : [555, 370], .15, .055); },
+  };
+}
