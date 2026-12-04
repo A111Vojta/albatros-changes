@@ -26,5 +26,47 @@
     "shownClaims": [
       "ALB-001"
     ]
+  },
+  {
+    "id": "MAP-002",
+    "eventDate": "2026-12-04",
+    "recordedDate": "2026-12-04",
+    "createdDate": "2026-12-04",
+    "updatedDate": "2026-12-04",
+    "verification": "claim",
+    "status": "current",
+    "related": [
+      "ALB-001",
+      "ALB-002"
+    ],
+    "sources": [
+      "map-002",
+      "owner-update-2026-12-04"
+    ],
+    "title": {
+      "en": "Updated Territorial Claims",
+      "cs": "Aktualizované územní nároky"
+    },
+    "description": {
+      "en": "The large red outline marks Švýcarské smrčiny. The small closed black outline immediately northwest of the red region marks the declared territory of Republika dýňového koláče. Solid black areas along the edges are ungenerated terrain.",
+      "cs": "Velký červený obrys vyznačuje Švýcarské smrčiny. Malý uzavřený černý obrys severozápadně od červeného území vyznačuje vyhlášené území Republiky dýňového koláče. Souvislé černé plochy na okrajích jsou nevygenerovaný terén."
+    },
+    "image": "maps/map-002.webp",
+    "width": 655,
+    "height": 515,
+    "shownClaims": [
+      "ALB-001",
+      "ALB-002"
+    ],
+    "claimLabels": {
+      "ALB-001": {
+        "en": "State",
+        "cs": "Stát"
+      },
+      "ALB-002": {
+        "en": "Declared territory of a future state",
+        "cs": "vyhlášené území budoucího státu"
+      }
+    }
   }
 ]

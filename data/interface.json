@@ -550,5 +550,9 @@
   "eventSeconds": [
     "Seconds",
     "Sekundy"
+  ],
+  "members": [
+    "Members",
+    "Členové"
   ]
 }

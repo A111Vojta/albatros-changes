@@ -46,29 +46,31 @@
     "eventDate": null,
     "recordedDate": "2026-12-03",
     "createdDate": "2026-12-03",
-    "updatedDate": "2026-12-03",
+    "updatedDate": "2026-12-04",
     "verification": "declaration",
     "status": "current",
     "related": [],
     "sources": [
-      "brief"
+      "brief",
+      "owner-update-2026-12-04",
+      "map-002"
     ],
     "name": "Republika dýňového koláče",
     "state": "provisional",
-    "color": null,
-    "colorName": null,
+    "color": "#111111",
+    "colorName": {
+      "en": "Black",
+      "cs": "Černá"
+    },
     "founder": "Kosticka",
     "government": {
       "en": "Republic, as indicated by the name. Structure unverified.",
       "cs": "Republika dle názvu. Uspořádání neověřeno."
     },
-    "population": {
-      "en": "Two members at the announcement",
-      "cs": "Dva členové v době oznámení"
-    },
+    "population": 3,
     "claim": {
-      "en": "The founding declaration describes a small territory northwest of Švýcarské smrčiny. Its boundaries have not been documented on MAP-001.",
-      "cs": "Zakládající prohlášení popisuje malé území severozápadně od Švýcarských smrčin. Jeho hranice nejsou na MAP-001 doloženy."
+      "en": "Declared territory of a future state. MAP-002 shows its small black outline immediately northwest of Švýcarské smrčiny.",
+      "cs": "Vyhlášené území budoucího státu. Na MAP-002 je vyznačeno malým černým obrysem severozápadně od Švýcarských smrčin."
     },
     "declaration": "Já zabírám to malé černé území vlevo nad švýcarskými smrčinami, jsme Republika Dýňového Koláče, ale zatím jenom dva, takže stát ještě vyhlášen není",
     "control": "unverified",
@@ -77,6 +79,11 @@
     "flag": null,
     "allies": [],
     "rivals": [],
-    "established": null
+    "established": null,
+    "members": [
+      "Tomas",
+      "Ondra",
+      "Filip"
+    ]
   }
 ]

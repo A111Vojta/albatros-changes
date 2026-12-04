@@ -182,6 +182,7 @@ function nationDetail(record) {
     badge(t(record.verification)) + (record.status !== 'current' ? badge(t(record.status)) : '') + (record.disputed ? badge(t('disputed'), 'disputed') : '') + '</div>' +
     facts([['first', time(record.recordedDate)], ['founded', time(record.established ?? record.eventDate)],
       ...['founder', 'leader', 'government', 'population', 'capital'].map(key => [key, escape(local(record[key]))]),
+      ...(record.members?.length ? [['members', listed(record.members, escape)]] : []),
       ['flag', flag || escape(t('unknown'))], ['color', (record.color ? swatch(record) + ' ' : '') + escape(local(record.colorName))],
       ['control', escape(t(record.control))], ['received', listed(recognized('to', 'from'))],
       ['granted', listed(recognized('from', 'to'))], ['allies', listed(record.allies)], ['rivals', listed(record.rivals)],
@@ -229,7 +230,11 @@ function mapView(id) {
     '">−</button><button type="button" data-map="in" aria-label="' + escape(t('zoomIn')) +
     '">+</button><button type="button" data-map="reset">' + escape(t('reset')) +
     '</button></div>';
-  const figure = snapshot.image ? '<figure><div id="map-viewport" class="map-viewport" tabindex="0" aria-label="' + escape(title(snapshot)) +
+  const ratio = Number.isSafeInteger(snapshot.width) && Number.isSafeInteger(snapshot.height) &&
+    snapshot.width > 0 && snapshot.height > 0
+    ? ' style="aspect-ratio:' + snapshot.width + '/' + snapshot.height + '"'
+    : '';
+  const figure = snapshot.image ? '<figure><div id="map-viewport" class="map-viewport"' + ratio + ' tabindex="0" aria-label="' + escape(title(snapshot)) +
     '" aria-describedby="map-help"><img id="map-image" draggable="false" alt="' + escape(title(snapshot)) +
     '" src="' + escape(asset(snapshot.image)) + '"></div><figcaption id="map-help">' + escape(t('mapHelp')) +
     '</figcaption><a class="text-link" href="' + escape(asset(snapshot.image)) + '" target="_blank" rel="noopener noreferrer">' +
@@ -240,7 +245,7 @@ function mapView(id) {
       const record = records.get(id)?.record;
       if (!record) return '';
       return snapshot.shownClaims?.includes(id)
-        ? swatch(record) + ' ' + recordLink(id) + ' · ' + escape(local(record.colorName)) + ' · ' + escape(t('claims'))
+        ? swatch(record) + ' ' + recordLink(id) + ' · ' + escape(local(record.colorName)) + ' · ' + escape(snapshot.claimLabels?.[id] ? local(snapshot.claimLabels[id]) : t('claims'))
         : recordLink(id) + ' · ' + escape(t('claimNotShown'));
     }) + facts([['recorded', time(snapshot.recordedDate)], ['control', escape(t('unverified'))]]) + sourceList(snapshot));
 }

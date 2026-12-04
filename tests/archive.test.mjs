@@ -24,6 +24,9 @@ test('archive records have unique IDs, valid dates, and resolvable public refere
     for (const id of record.shownClaims ?? []) {
       assert.ok(nationIds.has(id) && record.related.includes(id), id);
     }
+    for (const [id, label] of Object.entries(record.claimLabels ?? {})) {
+      assert.ok(record.shownClaims.includes(id) && label.cs && label.en, id);
+    }
     for (const id of [record.from, record.to, ...(record.participants ?? [])].filter(Boolean)) assert.ok(nationIds.has(id), id);
     for (const asset of [record.image, record.flag].filter(Boolean)) {
       assert.match(asset, /^(maps|flags)\/[\w.-]+\.(webp|png|jpg|jpeg|avif)$/i);

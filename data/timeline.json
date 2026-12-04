@@ -140,5 +140,31 @@
       "en": "Players disagreed over ownership and territorial claims at spawn. Independent settlements began developing elsewhere.",
       "cs": "Hráči se neshodli na vlastnictví spawnu a územních nárocích. Mimo spawn začaly vznikat nezávislé osady."
     }
+  },
+  {
+    "id": "EVT-008",
+    "eventDate": null,
+    "recordedDate": "2026-12-04",
+    "createdDate": "2026-12-04",
+    "updatedDate": "2026-12-04",
+    "verification": "documented",
+    "status": "current",
+    "related": [
+      "ALB-002",
+      "MAP-002"
+    ],
+    "sources": [
+      "owner-update-2026-12-04",
+      "map-002"
+    ],
+    "kind": "political",
+    "title": {
+      "en": "Territory and members of Republika dýňového koláče recorded",
+      "cs": "Zaznamenáno území a členové Republiky dýňového koláče"
+    },
+    "description": {
+      "en": "Tomas, Ondra, and Filip are listed as members. MAP-002 records the republic’s declared territory as that of a future state.",
+      "cs": "Jako členové jsou uvedeni Tomas, Ondra a Filip. MAP-002 zachycuje vyhlášené území republiky jako území budoucího státu."
+    }
   }
 ]
