@@ -192,47 +192,28 @@
     }
   },
   {
-    "id": "EVT-010",
-    "eventDate": "2026-12-04",
+    "id": "EVT-012",
+    "eventDate": null,
     "recordedDate": "2026-12-04",
     "createdDate": "2026-12-04",
     "updatedDate": "2026-12-04",
-    "verification": "documented",
+    "verification": "allegation",
     "status": "current",
-    "related": [],
-    "sources": [
-      "server-log-2026-12-04"
+    "related": [
+      "DIS-002",
+      "ALB-001"
     ],
-    "kind": "server",
+    "sources": [
+      "conflict-account-2026-12-04"
+    ],
+    "kind": "conflicts",
     "title": {
-      "en": "Player activity on 4 December",
-      "cs": "Aktivita hráčů 4. prosince"
+      "en": "Raid and retaliation involving Švýcarské smrčiny",
+      "cs": "Útok na Švýcarské smrčiny a následná odveta"
     },
     "description": {
-      "en": "From 13:44 to 23:17 CET, 14 unique players joined across 72 successful sessions. At peak, 9 players were online at the same time. The server started at the beginning of the window, and the log records no crash or shutdown afterward.",
-      "cs": "Mezi 13:44 a 23:17 SEČ se připojilo 14 různých hráčů v celkem 72 úspěšných relacích. Nejvíce bylo online 9 hráčů současně. Server byl spuštěn na začátku sledovaného období a záznam poté neuvádí žádný pád ani vypnutí."
-    }
-  },
-  {
-    "id": "EVT-011",
-    "eventDate": "2026-12-04",
-    "recordedDate": "2026-12-04",
-    "createdDate": "2026-12-04",
-    "updatedDate": "2026-12-04",
-    "verification": "documented",
-    "status": "current",
-    "related": [],
-    "sources": [
-      "server-log-2026-12-04"
-    ],
-    "kind": "community",
-    "title": {
-      "en": "Players exchange apologies after a disagreement",
-      "cs": "Hráči si po neshodě vyměnili omluvy"
-    },
-    "description": {
-      "en": "Around 20:06 CET, a player team called for an apology and the withdrawal of an earlier statement, warning that a conflict could follow. Players exchanged apologies at 20:11–20:12 CET, and the discussion appeared to settle.",
-      "cs": "Kolem 20:06 SEČ jeden z hráčských týmů žádal omluvu a stažení dřívějšího výroku a varoval, že jinak může dojít ke konfliktu. Mezi 20:11 a 20:12 SEČ si hráči vyměnili omluvy a výměna názorů se podle záznamu uklidnila."
+      "en": "The archive received an account of an attack on Švýcarské smrčiny and a retaliatory raid. TONIK_CZ’s group reportedly abandoned its base after the retaliation.",
+      "cs": "Archiv obdržel zprávu o útoku na Švýcarské smrčiny a následné odvetě. Skupina hráče TONIK_CZ po odvetě údajně opustila svou základnu."
     }
   }
 ]

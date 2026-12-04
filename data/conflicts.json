@@ -35,5 +35,47 @@
     "territorialChanges": [],
     "outcome": null,
     "peaceAgreements": []
+  },
+  {
+    "id": "DIS-002",
+    "eventDate": null,
+    "recordedDate": "2026-12-04",
+    "createdDate": "2026-12-04",
+    "updatedDate": "2026-12-04",
+    "verification": "allegation",
+    "status": "current",
+    "related": [
+      "ALB-001"
+    ],
+    "sources": [
+      "conflict-account-2026-12-04"
+    ],
+    "kind": "dispute",
+    "title": {
+      "en": "Raids involving Švýcarské smrčiny and TONIK_CZ’s group",
+      "cs": "Útoky mezi Švýcarskými smrčinami a skupinou hráče TONIK_CZ"
+    },
+    "description": {
+      "en": "According to the account supplied to the archive, a player group led by TONIK_CZ attacked Švýcarské smrčiny after a disagreement in conversation. The account describes explosions damaging the state’s property and the group placing its flags at the site. Švýcarské smrčiny reportedly retaliated by breaking into the group’s base. The group is an informal player team.",
+      "cs": "Podle popisu poskytnutého archivu zaútočila hráčská skupina vedená hráčem TONIK_CZ na Švýcarské smrčiny po neshodě v rozhovoru. Podle tohoto popisu výbuchy poškodily majetek státu a skupina na místě vztyčila své vlajky. Švýcarské smrčiny v odvetě údajně pronikly do základny skupiny. Jde o neformální hráčský tým."
+    },
+    "start": null,
+    "end": null,
+    "participants": [
+      "ALB-001"
+    ],
+    "causes": {
+      "en": "A reported disagreement in conversation.",
+      "cs": "Podle hlášení spor vznikl při rozhovoru."
+    },
+    "majorEvents": [
+      "EVT-012"
+    ],
+    "territorialChanges": [],
+    "outcome": {
+      "en": "At the time of the report, the group had reportedly abandoned its base.",
+      "cs": "V době hlášení skupina údajně opustila svou základnu."
+    },
+    "peaceAgreements": []
   }
 ]
