@@ -584,7 +584,7 @@
     "Živá mapa Minecraftu"
   ],
   "liveMapNote": [
-    "The live map requires Tailscale and loads while the server is running.",
-    "Živá mapa vyžaduje Tailscale a načte se, když server běží."
+    "The live map is available while the server is running.",
+    "Živá mapa je dostupná, když server běží."
   ]
 }
