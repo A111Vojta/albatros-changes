@@ -52,11 +52,8 @@ export function startSiteSound(button) {
     });
   }
 
-  document.addEventListener('click', async event => {
-    if (button.contains(event.target) || muted) return;
-    const control = event.target.closest('a[href], button:not(:disabled)');
-    await unlock();
-    if (control) play([520], .055, .019);
+  document.addEventListener('click', event => {
+    if (!button.contains(event.target)) void unlock();
   }, { capture: true });
 
   button.addEventListener('click', () => {

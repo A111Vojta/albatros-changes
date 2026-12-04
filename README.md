@@ -30,7 +30,7 @@ Add upcoming events to `data/events.json` with a permanent `id`, a `startsAt` IS
 
 Edit `public/war-status.json` and push to `main`. Set `level` to a number from 5 (calm) to 1 (war underway), enter the change time in `updatedAt` as ISO 8601 with a time zone, and write the reason in Czech and English. Set `conflictId` to a record ID from `data/conflicts.json` or leave it `null`.
 
-Open pages check for an update every 30 seconds while visible, once GitHub Pages publishes the file. The alert animates on a level change and plays a brief cue when site sounds are on. Sound starts after the visitor's first click and covers button and link clicks as well as alert changes. The bottom-left speaker button mutes sounds across the site and remembers the preference. The initial alert level loads quietly.
+Open pages check for an update every 30 seconds while visible, once GitHub Pages publishes the file. The alert animates on a level change. After the visitor's first click, a level change can also play a brief cue. The bottom-left speaker button mutes the cue and remembers the preference. The initial alert level loads quietly.
 
 ## Emergency operating mode
 
