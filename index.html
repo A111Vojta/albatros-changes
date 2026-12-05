@@ -40,19 +40,26 @@
     <span class="speaker-icon" aria-hidden="true"></span>
   </button>
   <button id="war-alert" type="button" aria-haspopup="dialog" aria-controls="war-details" hidden>
+    <span class="war-scale-label" aria-hidden="true">DEFCON</span>
     <span class="war-scale" aria-hidden="true">
       <span data-level="5">5</span><span data-level="4">4</span><span data-level="3">3</span><span data-level="2">2</span><span data-level="1">1</span>
     </span>
-    <span class="war-pill" aria-hidden="true"></span>
+    <span class="war-pill" aria-hidden="true">
+      <span class="war-pill-level"></span>
+      <span class="war-pill-copy"><span>DEFCON</span><strong class="war-pill-status"></strong></span>
+    </span>
     <span class="war-announcement" role="status"></span>
   </button>
   <dialog id="war-details" aria-labelledby="war-title">
     <header>
-      <h2 id="war-title"></h2>
+      <h2 id="war-title">DEFCON</h2>
       <form method="dialog"><button class="war-close" type="submit" autofocus>×</button></form>
     </header>
+    <div class="war-current">
+      <span class="war-detail-level" aria-hidden="true"></span>
+      <h3 class="war-heading"></h3>
+    </div>
     <div class="war-detail-scale" aria-hidden="true"></div>
-    <h3 class="war-heading"></h3>
     <p class="war-reason"></p>
     <time class="war-updated"></time>
     <a class="war-link" hidden></a>

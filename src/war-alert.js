@@ -27,7 +27,9 @@ export function startWarAlert(endpoint, cue) {
   const scaleCells = [...cells, ...detailScale.children];
   const announcement = button.querySelector('[role="status"]');
   const pill = button.querySelector('.war-pill');
-  const title = dialog.querySelector('h2');
+  const pillLevel = pill.querySelector('.war-pill-level');
+  const pillStatus = pill.querySelector('.war-pill-status');
+  const detailLevel = dialog.querySelector('.war-detail-level');
   const heading = dialog.querySelector('.war-heading');
   const reason = dialog.querySelector('.war-reason');
   const updated = dialog.querySelector('time');
@@ -43,14 +45,20 @@ export function startWarAlert(endpoint, cue) {
     if (!status) return;
     const text = words[language];
     const { level, updatedAt, conflictId } = status;
-    const summary = text.levels[level] + ' · ' + level;
+    const levelName = text.levels[level];
+    const summary = 'DEFCON ' + level + ' · ' + levelName;
     button.hidden = false;
     button.dataset.level = dialog.dataset.level = level;
-    const accessibleSummary = text.title + ' · ' + summary;
-    if (announcement.textContent !== accessibleSummary) announcement.textContent = accessibleSummary;
-    pill.textContent = heading.textContent = summary;
-    for (const cell of scaleCells) cell.classList.toggle('active', Number(cell.dataset.level) === level);
-    title.textContent = text.title;
+    if (announcement.textContent !== summary) announcement.textContent = summary;
+    button.title = summary;
+    pillLevel.textContent = detailLevel.textContent = level;
+    pillStatus.textContent = heading.textContent = levelName;
+    heading.setAttribute('aria-label', text.title + ' ' + level + ' · ' + levelName);
+    for (const cell of scaleCells) {
+      const step = Number(cell.dataset.level);
+      cell.title = text.levels[step];
+      cell.classList.toggle('active', step === level);
+    }
     close.setAttribute('aria-label', text.close);
     reason.textContent = status.reason[language];
     updated.hidden = updatedAt === null;
