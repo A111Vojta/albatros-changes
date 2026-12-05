@@ -17,7 +17,6 @@ test('scheduled events have localized text, explicit time zones, and valid artwo
       assert.ok((await readFile(new URL('../public/' + image, import.meta.url))).length > 0);
     }
   }
-  assert.equal(Date.parse(events.find(event => event.id === 'nether-opening').startsAt), Date.parse('2026-12-05T11:00:00Z'));
 });
 
 test('the countdown uses elapsed wall time and never becomes negative', () => {

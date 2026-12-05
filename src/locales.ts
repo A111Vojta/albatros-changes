@@ -9,7 +9,7 @@ export const copy = {
     invites: 'Pozvánky jen se svolením', invitesText: 'Je zakázáno zvát kamarády bez svolení. Vždy se nejprve zeptejte.',
     worldNotes: 'Stavění a postup ve světě',
     worldBorder: 'Osady, státy a města doporučujeme stavět v okolí spawnu. Kvůli výkonu serveru má svět hranici 10 000 bloků, proto se nestěhujte příliš daleko.',
-    worldProgress: 'Do Netheru zatím nechoďte a hru nespeedrunujte. Rozvíjejte Overworld. Na draka se půjde až po Vánocích.',
+    worldProgress: 'Hru nespeedrunujte. Rozvíjejte Overworld. Na draka se půjde až po Vánocích.',
     copyHelp: 'Adresa je označená. Zkopíruj ji ručně.',
   },
   en: {
@@ -22,7 +22,7 @@ export const copy = {
     invites: 'Ask before inviting friends', invitesText: 'Always get permission before inviting friends to the server.',
     worldNotes: 'Building and progression',
     worldBorder: 'We recommend building settlements, states and cities near spawn. The world border is set to 10,000 blocks for server performance, so avoid settling too far away.',
-    worldProgress: 'Stay out of the Nether for now and avoid speedrunning. Develop the Overworld. The Ender Dragon fight will take place after Christmas.',
+    worldProgress: 'Avoid speedrunning. Develop the Overworld. The Ender Dragon fight will take place after Christmas.',
     copyHelp: 'The address is selected. Copy it manually.',
   },
 } as const;

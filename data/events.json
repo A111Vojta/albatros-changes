@@ -1,12 +1,1 @@
-[
-  {
-    "id": "nether-opening",
-    "startsAt": "2026-12-05T12:00:00+01:00",
-    "image": "events/nether-opening.webp",
-    "title": { "en": "Nether opening", "cs": "Otevření Netheru" },
-    "description": {
-      "en": "Access to the Nether is scheduled to open.",
-      "cs": "V tuto dobu je naplánované zpřístupnění Netheru."
-    }
-  }
-]
+[]
