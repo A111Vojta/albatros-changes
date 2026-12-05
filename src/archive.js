@@ -29,7 +29,7 @@ let language = 'cs';
 let disposeMap;
 let disposeEvents;
 let disposeIsland;
-let panoramaPaused = false;
+let panoramaPaused = true;
 let copyTimer;
 const motion = document.querySelector('#motion');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -435,8 +435,25 @@ window.addEventListener('hashchange', () => render(true));
 render();
 renderEventIsland();
 
-void import('./panorama.ts').then(({ startPanorama }) =>
-  startPanorama(document.querySelector('#panorama'), motion, reducedMotion, paused => {
-    panoramaPaused = paused;
-    labelMotion();
-  })).catch(() => { /* Keep the static panorama visible. */ });
+function showPanoramaControl() {
+  motion.hidden = reducedMotion.matches;
+}
+
+showPanoramaControl();
+reducedMotion.addEventListener('change', showPanoramaControl);
+motion.addEventListener('click', async () => {
+  reducedMotion.removeEventListener('change', showPanoramaControl);
+  motion.disabled = true;
+  try {
+    const { startPanorama } = await import('./panorama.ts');
+    const ready = await startPanorama(document.querySelector('#panorama'), motion, reducedMotion, paused => {
+      panoramaPaused = paused;
+      labelMotion();
+    });
+    if (!ready) motion.hidden = true;
+  } catch {
+    motion.hidden = true;
+  } finally {
+    motion.disabled = false;
+  }
+}, { once: true });

@@ -46,9 +46,9 @@ export async function startPanorama(
   onPause: (paused: boolean) => void,
 ) {
   const gl = canvas.getContext('webgl', { antialias: false, alpha: false, depth: false, powerPreference: 'low-power' });
-  if (!gl) return;
+  if (!gl) return false;
   const program = gl.createProgram();
-  if (!program) return;
+  if (!program) return false;
   const vertex = shader(gl, gl.VERTEX_SHADER, vertexSource);
   const fragment = shader(gl, gl.FRAGMENT_SHADER, fragmentSource);
   gl.attachShader(program, vertex);
@@ -56,7 +56,7 @@ export async function startPanorama(
   gl.linkProgram(program);
   gl.deleteShader(vertex);
   gl.deleteShader(fragment);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return false;
 
   const texture = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_CUBE_MAP, texture);
@@ -75,7 +75,7 @@ export async function startPanorama(
   gl.texParameteri(gl.TEXTURE_CUBE_MAP, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_CUBE_MAP, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_CUBE_MAP, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-  if (gl.getError() !== gl.NO_ERROR) return;
+  if (gl.getError() !== gl.NO_ERROR) return false;
 
   gl.useProgram(program);
   const triangle = gl.createBuffer();
@@ -104,8 +104,8 @@ export async function startPanorama(
     if (!gl || gl.isContextLost()) return;
     const { clientWidth, clientHeight } = canvas;
     if (!clientWidth || !clientHeight) return;
-    const maxPixels = smallScreen.matches ? 500_000 : 1_400_000;
-    const scale = Math.min(1.25, Math.sqrt(maxPixels / Math.max(1, clientWidth * clientHeight)));
+    const maxPixels = smallScreen.matches ? 260_000 : 680_000;
+    const scale = Math.min(1, Math.sqrt(maxPixels / (clientWidth * clientHeight)));
     const width = Math.max(1, Math.round(clientWidth * scale));
     const height = Math.max(1, Math.round(clientHeight * scale));
     if (canvas.width !== width) canvas.width = width;
@@ -116,8 +116,8 @@ export async function startPanorama(
   }
 
   function render(timestamp: number) {
-    if (!lastDraw || timestamp - lastDraw >= (smallScreen.matches ? 32 : 15)) {
-      yaw = (yaw + (lastDraw ? Math.min(65, timestamp - lastDraw) : 0) * rotationSpeed) % (2 * Math.PI);
+    if (!lastDraw || timestamp - lastDraw >= (smallScreen.matches ? 64 : 40)) {
+      yaw = (yaw + (lastDraw ? Math.min(100, timestamp - lastDraw) : 0) * rotationSpeed) % (2 * Math.PI);
       draw();
       lastDraw = timestamp;
     }
@@ -147,5 +147,7 @@ export async function startPanorama(
   });
   resize();
   canvas.classList.add('ready');
+  onPause(paused);
   updateMotion();
+  return true;
 }
