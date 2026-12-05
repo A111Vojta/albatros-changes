@@ -1,4 +1,9 @@
 {
+  "staff": ["Staff", "Tým"],
+  "owner": ["Server owner", "Majitel serveru"],
+  "ownerDuties": ["Server operations and major decisions.", "Provoz serveru a zásadní rozhodnutí."],
+  "administrator": ["Administrator", "Administrátor"],
+  "administratorDuties": ["Player reports, rules and moderation.", "Hlášení, pravidla a postihy."],
   "navRules": [
     "Rules",
     "Pravidla"

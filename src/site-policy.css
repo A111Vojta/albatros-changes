@@ -1,0 +1,86 @@
+#content:is([data-section="rules"], [data-section="staff"]) {
+  max-width: var(--reading-width);
+}
+
+.policy-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+}
+
+.policy-card { scroll-margin-block-start: 1rem; }
+.policy-card h3 { font-size: 1.15rem; }
+.policy-card > .text-link { margin-top: .75rem; }
+.rules-list { margin: 0; padding-inline-start: 1.55rem; }
+.rules-list > li { padding-inline-start: .35rem; }
+.rules-list > li::marker { font: 600 .95rem var(--mono); }
+.rules-list > li + li {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.rules-list h2 { font-size: clamp(1.15rem, 2.4vw, 1.4rem); }
+.rules-list > li > * + * { margin-top: .65rem; }
+.rule-examples {
+  padding-inline-start: 1.1rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.rule-examples li + li { margin-top: .3rem; }
+
+.penalty-table { width: 100%; border-collapse: collapse; text-align: start; }
+.penalty-table :is(th, td) {
+  border-bottom: 1px solid var(--line);
+  padding: .65rem .5rem;
+  text-align: start;
+}
+.penalty-table thead th { color: var(--muted); font-size: .88rem; }
+.penalty-table td { font-weight: 750; }
+.penalty-examples { list-style: none; padding: 0; }
+.penalty-examples li {
+  padding: .75rem 0;
+  border-top: 1px solid var(--line);
+}
+.penalty-examples strong { display: block; margin-top: .3rem; }
+
+.staff-hierarchy {
+  --staff-indent: clamp(1.3rem, 5vw, 3rem);
+  list-style: none;
+  margin-inline: 0;
+  margin-bottom: 0;
+  padding: 0;
+}
+.staff-hierarchy > li + li {
+  position: relative;
+  margin-block-start: 1.1rem;
+  margin-inline-start: var(--staff-indent);
+}
+.staff-hierarchy > li + li::before {
+  content: '';
+  position: absolute;
+  inset-block-start: -1.1rem;
+  inset-inline-end: 100%;
+  width: calc(var(--staff-indent) - .45rem);
+  height: calc(50% + 1.1rem);
+  border-inline-start: 1px solid var(--control-line);
+  border-block-end: 1px solid var(--control-line);
+  border-end-start-radius: .45rem;
+}
+.staff-card { display: flex; align-items: center; gap: clamp(.85rem, 3vw, 1.35rem); }
+#content .staff-card > div { margin: 0; }
+.staff-card h2 { overflow-wrap: anywhere; }
+.staff-card h2 + p { margin-top: .28rem; }
+.staff-role { color: var(--muted); font-size: .86rem; }
+.staff-avatar {
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  border-radius: .45rem;
+  image-rendering: pixelated;
+}
+.staff-skin {
+  background-image: var(--staff-skin), var(--staff-skin);
+  background-position: -320px -64px, -64px -64px;
+  background-size: 512px 512px;
+  background-repeat: no-repeat;
+}

@@ -2,8 +2,10 @@ import '@fontsource-variable/manrope';
 import '@fontsource/ibm-plex-mono/latin-600.css';
 import './archive.css';
 import './landing.css';
-import { site } from './config.ts';
+import './site-policy.css';
+import { site, staff } from './config.ts';
 import { copy } from './locales.ts';
+import { rulebook } from './rulebook.js';
 import { archiveCounts, elapsedDays, nationMatches, newest, recordGroups } from './archive-model.js';
 import { wireMap } from './archive-map.js';
 import { wireEventCountdowns } from './events.js';
@@ -20,7 +22,7 @@ import words from '../data/interface.json';
 
 const data = { nations, diplomacy, conflicts, timeline, map };
 const records = new Map(recordGroups.flatMap(group => data[group].map(record => [record.id, { group, record }])));
-const nav = ['overview', 'rules', 'events', 'map', 'archives', 'nations', 'diplomacy', 'conflicts', 'timeline'];
+const nav = ['overview', 'rules', 'staff', 'events', 'map', 'archives', 'nations', 'diplomacy', 'conflicts', 'timeline'];
 const navLabels = { rules: 'navRules', events: 'navEvents', timeline: 'navTimeline' };
 const main = document.querySelector('#content');
 let language = 'cs';
@@ -279,13 +281,44 @@ function mapView(id) {
 }
 
 function ruleView() {
-  const ui = copy[language];
-  return '<section class="rules-view"><div class="rules-section glass"><h1>' + escape(ui.rules) +
-    '</h1><ol class="rules-list"><li><h2>' + escape(ui.fairPlay) +
-    '</h2>' + say(ui.fairPlayText) + '<p class="rule-penalty"><strong>' + escape(ui.ban) +
-    '</strong></p></li><li><h2>' + escape(ui.invites) + '</h2>' + say(ui.invitesText) +
-    '</li></ol><div class="world-notes"><h2>' + escape(ui.worldNotes) + '</h2>' +
-    say(ui.worldBorder) + say(ui.worldProgress) + '</div><p>' + link('nations', '', t('stateRequirements'), 'text-link') + '</p></div></section>';
+  const book = rulebook[language];
+  const title = copy[language].rules;
+  const shortcuts = [['rule-list', title], ['penalties', book.sanctions], ['appeals', book.privacyHeading]];
+  const rules = book.rules.map(rule => '<li><h2>' + escape(rule.title) + '</h2>' + say(rule.text) +
+    (rule.examples ? '<ul class="rule-examples">' + rule.examples.map(text => '<li>' + escape(text) + '</li>').join('') + '</ul>' : '') +
+    (rule.note ? say(rule.note) : '') + '</li>').join('');
+  const penalties = [5, 10, 15, null].map((days, index) => {
+    const warning = language === 'cs' ? (index + 1) + '. ' + book.warning : book.warning + ' ' + (index + 1);
+    const penalty = days === null ? book.permanent : days + (language === 'cs' ? ' ' : '-') + book.days;
+    return '<tr><th scope="row">' + escape(warning) + '</th><td>' + escape(penalty) + '</td></tr>';
+  }).join('');
+  return heading(title, book.intro) +
+    '<nav class="policy-jump" aria-label="' + escape(title) + '">' +
+    shortcuts.map(([id, label]) => link('rules', id, label, 'button')).join('') + '</nav>' +
+    '<section class="glass policy-card" id="rules/rule-list" tabindex="-1"><ol class="rules-list">' + rules +
+    '</ol><p>' + link('nations', '', t('stateRequirements'), 'text-link') + '</p></section>' +
+    '<section class="glass policy-card" id="rules/penalties" tabindex="-1"><h2>' + escape(book.sanctions) + '</h2>' +
+    say(book.sanctionIntro) + '<table class="penalty-table"><thead><tr><th scope="col">' + escape(book.warningColumn) +
+    '</th><th scope="col">' + escape(book.penaltyColumn) + '</th></tr></thead><tbody>' + penalties + '</tbody></table>' +
+    '<h3>' + escape(book.incidentHeading) + '</h3>' + say(book.incidentText) +
+    '<h3>' + escape(book.examplesHeading) + '</h3><ul class="penalty-examples">' +
+    book.examples.map(([scenario, outcome]) => '<li>' + say(scenario) + '<strong>' + escape(outcome) + '</strong></li>').join('') +
+    '</ul></section><section class="glass policy-card" id="rules/appeals" tabindex="-1"><h2>' +
+    escape(book.privacyHeading) + '</h2>' + say(book.privacy) + say(book.appeal) +
+    '<a class="text-link" href="' + escape(site.discord) + '" target="_blank" rel="noopener noreferrer">' +
+    escape(book.discord) + '</a></section>';
+}
+
+function staffView() {
+  const hierarchy = staff.map(member => {
+    const avatar = member.skin ?
+      '<span class="staff-avatar staff-skin" aria-hidden="true" style="--staff-skin: url(\'' + escape(asset(member.skin)) + '\')"></span>' :
+      '<img class="staff-avatar" alt="" width="64" height="64" src="' + escape(asset(member.avatar)) + '">';
+    return '<li><article class="glass staff-card">' + avatar + '<div><p class="staff-role">' +
+      escape(t(member.role)) + '</p><h2>' + escape(member.username) + '</h2>' +
+      say(t(member.role + 'Duties')) + '</div></article></li>';
+  }).join('');
+  return heading(t('staff')) + '<ol class="staff-hierarchy">' + hierarchy + '</ol>';
 }
 
 
@@ -323,6 +356,7 @@ function render(focus = false) {
   let html;
   if (page === 'overview') html = overview();
   if (page === 'rules') html = ruleView();
+  if (page === 'staff') html = staffView();
   if (page === 'events') html = eventsView();
   if (page === 'map') html = mapView(id);
   if (page === 'nations') html = current ? nationDetail(current) :
@@ -374,6 +408,14 @@ function render(focus = false) {
       status.textContent = ui.copyHelp;
     }
   });
+  if (page === 'rules' && id) {
+    const target = document.getElementById('rules/' + id);
+    if (target) {
+      if (focus) target.focus({ preventScroll: true });
+      target.scrollIntoView();
+      return;
+    }
+  }
   if (focus) {
     window.scrollTo(0, 0);
     main.focus({ preventScroll: true });

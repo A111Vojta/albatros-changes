@@ -270,29 +270,6 @@
 }
 
 
-.rules-view {
-  padding: clamp(26px, 6vh, 64px) clamp(20px, 5vw, 48px) clamp(48px, 9vh, 90px);
-}
-
-.rules-section { width: min(100%, var(--reading-width)); margin-inline: auto; }
-
-.rules-section h1 {
-  margin-top: 0;
-  font-size: clamp(2rem, 6vw, 3.35rem);
-  font-weight: 850;
-  line-height: 1.14;
-  letter-spacing: -.038em;
-}
-
-.rules-section h1:focus { outline: none; }
-.rules-section h2 { font-size: clamp(1.12rem, 3vw, 1.28rem); line-height: 1.35; }
-.rules-section p { margin-top: 8px; color: #e1e2e5; font-size: 1.02rem; line-height: 1.72; }
-.rules-list { margin: 23px 0 0; padding-left: 25px; border-top: 1px solid var(--line); }
-.rules-list li { padding: 20px 0 21px 7px; border-bottom: 1px solid var(--line); }
-.rules-list li::marker { color: var(--ice); font-family: var(--mono); font-weight: 700; }
-.rules-list .rule-penalty { color: #ffe0c9; }
-.world-notes { margin-top: 29px; }
-
 .scene-controls {
   position: fixed;
   z-index: 2;
@@ -324,7 +301,6 @@
   display: flex;
   padding: 0;
 }
-#content[data-section="rules"] { width: 100%; padding: 0; }
 .hero .hero-links { gap: .45rem .95rem; }
 .hero .address-line input { min-width: 0; }
 .hero .server-summary label { display: block; }
@@ -374,8 +350,9 @@
 .navigation :focus-visible { outline-offset: -3px; }
 
 @media (max-width: 680px) {
-  .navigation { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-inline: .5rem; }
-  .navigation a { padding-inline: .24rem; }
+  .navigation { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); padding-inline: .5rem; }
+  .navigation a { grid-column: span 2; padding-inline: .24rem; }
+  .navigation a:nth-last-child(-n+4) { grid-column: span 3; }
 }
 
 .event-island {

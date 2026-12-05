@@ -8,3 +8,8 @@ export const site = {
   launch: '2026-11-29T00:00:00+01:00',
   timezone: 'Europe/Prague',
 } as const;
+
+export const staff = [
+  { role: 'owner', username: 'Ledovec115', avatar: 'staff/ledovec115-head.png' },
+  { role: 'administrator', username: 'matesaman9910', skin: 'staff/matesaman9910-skin.png' },
+] as const;
