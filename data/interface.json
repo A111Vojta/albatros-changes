@@ -4,6 +4,8 @@
   "ownerDuties": ["Owns the server and organises its activities.", "Vlastní server a organizuje dění na něm."],
   "administrator": ["Administrator and host", "Administrátor a provozovatel hostingu"],
   "administratorDuties": ["Hosts and maintains the server. Handles player reports, rules and moderation.", "Zajišťuje hosting a technický provoz serveru. Řeší hlášení, pravidla a postihy."],
+  "gameAdministrator": ["Administrator", "Administrátor"],
+  "gameAdministratorDuties": ["Helps players and handles in-game moderation.", "Pomáhá hráčům a moderuje dění ve hře."],
   "navRules": [
     "Rules",
     "Pravidla"

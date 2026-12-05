@@ -50,12 +50,14 @@
   margin-bottom: 0;
   padding: 0;
 }
-.staff-hierarchy > li + li {
-  position: relative;
+.staff-hierarchy .staff-hierarchy {
   margin-block-start: 1.1rem;
   margin-inline-start: var(--staff-indent);
 }
-.staff-hierarchy > li + li::before {
+.staff-hierarchy .staff-hierarchy > li {
+  position: relative;
+}
+.staff-hierarchy .staff-hierarchy > li::before {
   content: '';
   position: absolute;
   inset-block-start: -1.1rem;

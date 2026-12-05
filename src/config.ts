@@ -10,6 +10,15 @@ export const site = {
 } as const;
 
 export const staff = [
-  { role: 'owner', username: 'Ledovec115', avatar: 'staff/ledovec115-head.png' },
-  { role: 'administrator', username: 'matesaman9910', skin: 'staff/matesaman9910-skin.png' },
+  {
+    role: 'owner', username: 'Ledovec115', avatar: 'staff/ledovec115-head.png',
+    reports: [
+      {
+        role: 'administrator', username: 'matesaman9910', skin: 'staff/matesaman9910-skin.png',
+        reports: [
+          { role: 'gameAdministrator', username: 'A111Vojta', avatar: 'staff/a111vojta-head.png' },
+        ],
+      },
+    ],
+  },
 ] as const;

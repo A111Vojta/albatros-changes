@@ -309,16 +309,21 @@ function ruleView() {
     escape(book.discord) + '</a></section>';
 }
 
-function staffView() {
-  const hierarchy = staff.map(member => {
+function staffHierarchy(members) {
+  const hierarchy = members.map(member => {
     const avatar = member.skin ?
       '<span class="staff-avatar staff-skin" aria-hidden="true" style="--staff-skin: url(\'' + escape(asset(member.skin)) + '\')"></span>' :
       '<img class="staff-avatar" alt="" width="64" height="64" src="' + escape(asset(member.avatar)) + '">';
     return '<li><article class="glass staff-card">' + avatar + '<div><p class="staff-role">' +
       escape(t(member.role)) + '</p><h2>' + escape(member.username) + '</h2>' +
-      say(t(member.role + 'Duties')) + '</div></article></li>';
+      say(t(member.role + 'Duties')) + '</div></article>' +
+      (member.reports?.length ? staffHierarchy(member.reports) : '') + '</li>';
   }).join('');
-  return heading(t('staff')) + '<ol class="staff-hierarchy">' + hierarchy + '</ol>';
+  return '<ol class="staff-hierarchy">' + hierarchy + '</ol>';
+}
+
+function staffView() {
+  return heading(t('staff')) + staffHierarchy(staff);
 }
 
 
