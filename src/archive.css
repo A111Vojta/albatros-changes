@@ -117,6 +117,12 @@ figcaption { margin-top: .52rem; color: var(--muted); font-size: .875rem; }
 .rules h2 { margin-bottom: .4rem; }
 .empty { border-inline-start: 2px solid #9b9da3; padding: .55rem .85rem; }
 .footer { padding-block: 1.4rem 1.7rem; text-shadow: 0 2px 7px #111216; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+@media (prefers-reduced-motion: no-preference) {
+  #content :is(.page-heading, .map-page-heading, .hero .identity) {
+    animation: page-heading-enter .16s ease-out;
+  }
+  @keyframes page-heading-enter { from { opacity: .58; transform: translateY(3px); } }
+}
 @media (max-width: 48rem) {
   .frame { width: calc(100% - 2rem); }
   .overview-grid, .cards { grid-template-columns: minmax(0, 1fr); }

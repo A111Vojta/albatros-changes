@@ -29,7 +29,7 @@ let language = 'cs';
 let disposeMap;
 let disposeEvents;
 let disposeIsland;
-let panoramaPaused = true;
+let panoramaPaused = false;
 let copyTimer;
 const motion = document.querySelector('#motion');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -435,25 +435,54 @@ window.addEventListener('hashchange', () => render(true));
 render();
 renderEventIsland();
 
-function showPanoramaControl() {
-  motion.hidden = reducedMotion.matches;
+let setPanoramaPaused;
+let loadingPanorama = false;
+let panoramaUnavailable = false;
+
+function syncPanorama() {
+  motion.hidden = reducedMotion.matches || panoramaUnavailable;
+  labelMotion();
+  setPanoramaPaused?.(panoramaPaused || motion.hidden);
 }
 
-showPanoramaControl();
-reducedMotion.addEventListener('change', showPanoramaControl);
-motion.addEventListener('click', async () => {
-  reducedMotion.removeEventListener('change', showPanoramaControl);
-  motion.disabled = true;
+async function loadPanorama() {
+  if (setPanoramaPaused || loadingPanorama || panoramaUnavailable || panoramaPaused ||
+      reducedMotion.matches || document.hidden) return;
+  loadingPanorama = true;
   try {
     const { startPanorama } = await import('./panorama.ts');
-    const ready = await startPanorama(document.querySelector('#panorama'), motion, reducedMotion, paused => {
-      panoramaPaused = paused;
-      labelMotion();
+    setPanoramaPaused = await startPanorama(document.querySelector('#panorama'), () => {
+      panoramaUnavailable = true;
+      syncPanorama();
     });
-    if (!ready) motion.hidden = true;
+    panoramaUnavailable ||= !setPanoramaPaused;
   } catch {
-    motion.hidden = true;
+    panoramaUnavailable = true;
   } finally {
-    motion.disabled = false;
+    loadingPanorama = false;
+    syncPanorama();
   }
-}, { once: true });
+}
+
+syncPanorama();
+motion.addEventListener('click', () => {
+  panoramaPaused = !panoramaPaused;
+  syncPanorama();
+  void loadPanorama();
+});
+reducedMotion.addEventListener('change', () => {
+  syncPanorama();
+  void loadPanorama();
+});
+document.addEventListener('visibilitychange', loadPanorama);
+
+function schedulePanorama() {
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(loadPanorama, { timeout: 1500 });
+  } else {
+    window.setTimeout(loadPanorama, 250);
+  }
+}
+
+if (document.readyState === 'complete') schedulePanorama();
+else window.addEventListener('load', schedulePanorama, { once: true });

@@ -42,13 +42,12 @@ async function loadFace(index: number) {
 }
 
 export async function startPanorama(
-  canvas: HTMLCanvasElement, toggle: HTMLButtonElement, preference: MediaQueryList,
-  onPause: (paused: boolean) => void,
+  canvas: HTMLCanvasElement, onUnavailable: () => void,
 ) {
   const gl = canvas.getContext('webgl', { antialias: false, alpha: false, depth: false, powerPreference: 'low-power' });
-  if (!gl) return false;
+  if (!gl) return;
   const program = gl.createProgram();
-  if (!program) return false;
+  if (!program) return;
   const vertex = shader(gl, gl.VERTEX_SHADER, vertexSource);
   const fragment = shader(gl, gl.FRAGMENT_SHADER, fragmentSource);
   gl.attachShader(program, vertex);
@@ -56,7 +55,7 @@ export async function startPanorama(
   gl.linkProgram(program);
   gl.deleteShader(vertex);
   gl.deleteShader(fragment);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return false;
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
 
   const texture = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_CUBE_MAP, texture);
@@ -75,7 +74,7 @@ export async function startPanorama(
   gl.texParameteri(gl.TEXTURE_CUBE_MAP, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_CUBE_MAP, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_CUBE_MAP, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-  if (gl.getError() !== gl.NO_ERROR) return false;
+  if (gl.getError() !== gl.NO_ERROR) return;
 
   gl.useProgram(program);
   const triangle = gl.createBuffer();
@@ -92,7 +91,8 @@ export async function startPanorama(
   let yaw = -0.12;
   let frame = 0;
   let lastDraw = 0;
-  let paused = false;
+  let paused = true;
+  let scrollEnd = 0;
 
   function draw() {
     if (!gl || gl.isContextLost()) return;
@@ -127,27 +127,31 @@ export async function startPanorama(
   function updateMotion() {
     cancelAnimationFrame(frame);
     lastDraw = 0;
-    toggle.hidden = preference.matches || !canvas.classList.contains('ready');
-    if (!toggle.hidden && !paused && !document.hidden && canvas.clientWidth) {
+    if (!paused && !scrollEnd && !document.hidden && canvas.classList.contains('ready') && canvas.clientWidth) {
       frame = requestAnimationFrame(render);
     }
   }
 
-  toggle.addEventListener('click', () => {
-    paused = !paused;
-    onPause(paused);
-    updateMotion();
-  });
-  preference.addEventListener('change', updateMotion);
+  window.addEventListener('scroll', () => {
+    if (paused) return;
+    if (!scrollEnd) cancelAnimationFrame(frame);
+    clearTimeout(scrollEnd);
+    scrollEnd = window.setTimeout(() => {
+      scrollEnd = 0;
+      updateMotion();
+    }, 140);
+  }, { passive: true });
   document.addEventListener('visibilitychange', updateMotion);
   window.addEventListener('resize', resize);
   canvas.addEventListener('webglcontextlost', () => {
     canvas.classList.remove('ready');
     updateMotion();
+    onUnavailable();
   });
   resize();
   canvas.classList.add('ready');
-  onPause(paused);
-  updateMotion();
-  return true;
+  return (value: boolean) => {
+    paused = value;
+    updateMotion();
+  };
 }
