@@ -2,8 +2,7 @@
   color-scheme: dark;
   --bg: #151619;
   --reading-width: 700px;
-  --frost: linear-gradient(155deg, rgba(115, 116, 121, .10), transparent 60%), rgba(23, 24, 27, .34);
-  --frost-blur: blur(18px) saturate(.72);
+  --frost: linear-gradient(155deg, rgba(115, 116, 121, .10), transparent 60%), rgba(23, 24, 27, .4);
   --control-fill: rgba(240, 241, 244, .045);
   --control-hover: rgba(240, 241, 244, .12);
   --control-line: rgba(238, 239, 242, .31);
@@ -118,10 +117,6 @@ figcaption { margin-top: .52rem; color: var(--muted); font-size: .875rem; }
 .rules h2 { margin-bottom: .4rem; }
 .empty { border-inline-start: 2px solid #9b9da3; padding: .55rem .85rem; }
 .footer { padding-block: 1.4rem 1.7rem; text-shadow: 0 2px 7px #111216; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
-@media (prefers-reduced-motion: no-preference) {
-  #content:not([data-section="overview"]) > * { animation: reveal .24s ease-out; }
-  @keyframes reveal { from { opacity: 0; transform: translateY(4px); } }
-}
 @media (max-width: 48rem) {
   .frame { width: calc(100% - 2rem); }
   .overview-grid, .cards { grid-template-columns: minmax(0, 1fr); }

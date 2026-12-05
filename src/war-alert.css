@@ -2,7 +2,6 @@
   border: 1px solid var(--line);
   color: var(--text);
   background: rgba(25, 26, 30, .88);
-  backdrop-filter: blur(13px);
   box-shadow: 0 6px 25px #0005;
 }
 
