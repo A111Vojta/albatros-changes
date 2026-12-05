@@ -1,9 +1,9 @@
 {
   "staff": ["Staff", "Tým"],
   "owner": ["Server owner", "Majitel serveru"],
-  "ownerDuties": ["Server operations and major decisions.", "Provoz serveru a zásadní rozhodnutí."],
-  "administrator": ["Administrator", "Administrátor"],
-  "administratorDuties": ["Player reports, rules and moderation.", "Hlášení, pravidla a postihy."],
+  "ownerDuties": ["Owns the server and organises its activities.", "Vlastní server a organizuje dění na něm."],
+  "administrator": ["Administrator and host", "Administrátor a provozovatel hostingu"],
+  "administratorDuties": ["Hosts and maintains the server. Handles player reports, rules and moderation.", "Zajišťuje hosting a technický provoz serveru. Řeší hlášení, pravidla a postihy."],
   "navRules": [
     "Rules",
     "Pravidla"
@@ -89,8 +89,8 @@
     "Jak číst archiv"
   ],
   "neutralText": [
-    "The archive records player actions from a neutral position. Inclusion grants no administrative recognition, endorsement or protection. The owner, hosting operator and administration are separate roles. Political actions by an owner or administrator playing the game are personal player actions unless issued as an official administrative decision.",
-    "Archiv neutrálně zaznamenává jednání hráčů. Zápis neznamená uznání, podporu ani ochranu ze strany administrace. Majitel, provozovatel hostingu a administrace mají oddělené role. Politické jednání majitele či člena administrace ve hře je jednáním hráče, pokud nebylo vydáno jako oficiální správní rozhodnutí."
+    "The archive records player actions from a neutral position. Inclusion grants no administrative recognition, endorsement or protection. The owner organises the server. The administrator also provides its hosting. Political actions by an owner or administrator playing the game are personal player actions unless issued as an official administrative decision.",
+    "Archiv neutrálně zaznamenává jednání hráčů. Zápis neznamená uznání, podporu ani ochranu ze strany administrace. Majitel organizuje dění na serveru. Administrátor zároveň zajišťuje jeho hosting. Politické jednání majitele či člena administrace ve hře je jednáním hráče, pokud nebylo vydáno jako oficiální správní rozhodnutí."
   ],
   "claimKinds": [
     "Territorial claims, declared or provisional statehood, diplomatic recognition, disputes, and verified effective control are distinct. A claim alone establishes neither sovereignty nor control.",
